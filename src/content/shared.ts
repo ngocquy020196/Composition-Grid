@@ -1,25 +1,38 @@
-// ─── Shared utilities for image and video grid injection ─────────────────────
-// Centralizes state, constants, and reusable functions.
+// Shared state, DOM layout calculations, parent style ref-counting, and message bus
+// for image and video composition grid injection.
 
-import { renderGrid } from './grid-renderer';
+import { renderGrid } from './grids';
+import {
+    registerHoverTarget,
+    setHoverDisplayMode,
+    unregisterHoverTarget,
+} from './hover-controller';
 import { Settings, DEFAULT_SETTINGS } from '../types';
 import { getSettings, onSettingsChanged } from '../utils/storage';
-import { MSG } from '../constants/messages';
-import { ATTR, PENDING, CSS_OVERLAY_ROOT } from '../constants/dom';
+import { isHostAllowed } from '../utils/site-rules';
+import { MSG, TabInfoResponse } from '../constants/messages';
+import {
+    ATTR,
+    PENDING,
+    CSS_OVERLAY_ROOT,
+    PARENT_REFS_ATTR,
+    PARENT_ORIG_POS_ATTR,
+    PARENT_ORIG_ISO_ATTR,
+} from '../constants/dom';
 
-// Re-export constants for consumer modules
-export { ATTR, PENDING, CSS_OVERLAY_ROOT };
+export { ATTR, PENDING, CSS_OVERLAY_ROOT, registerHoverTarget, unregisterHoverTarget };
 
 // ─── Shared State ────────────────────────────────────────────────────────────
 let currentSettings: Settings = { ...DEFAULT_SETTINGS };
 let tabActive = true;
+let siteAllowed = true;
+let observerStarted = false;
 
 export function getState() {
-    return { settings: currentSettings, tabActive };
+    return { settings: currentSettings, tabActive, siteAllowed };
 }
 
-
-// ─── DOM Helpers ─────────────────────────────────────────────────────────────────
+// ─── DOM Helpers ─────────────────────────────────────────────────────────────
 export function isVisibleInDOM(el: HTMLElement, style?: CSSStyleDeclaration): boolean {
     if (typeof el.checkVisibility === 'function') {
         return el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true });
@@ -28,8 +41,28 @@ export function isVisibleInDOM(el: HTMLElement, style?: CSSStyleDeclaration): bo
     return s.display !== 'none' && s.visibility !== 'hidden' && parseFloat(s.opacity) !== 0;
 }
 
-// ─── Object-fit Bounds Calculation ───────────────────────────────────────────
-// Calculate rendered bounds accounting for object-fit on any replaced element
+function parsePositionAxis(token: string | undefined, freeSpace: number): number {
+    if (!token) return freeSpace * 0.5;
+    const normalized = token.trim().toLowerCase();
+    if (normalized === 'left' || normalized === 'top') return 0;
+    if (normalized === 'right' || normalized === 'bottom') return freeSpace;
+    if (normalized === 'center') return freeSpace * 0.5;
+    if (normalized.endsWith('%')) {
+        const pct = parseFloat(normalized);
+        return Number.isFinite(pct) ? freeSpace * (pct / 100) : freeSpace * 0.5;
+    }
+    if (normalized.endsWith('px')) {
+        const px = parseFloat(normalized);
+        return Number.isFinite(px) ? px : freeSpace * 0.5;
+    }
+    return freeSpace * 0.5;
+}
+
+/**
+ * Calculates the visible rendered bounds of a replaced element (`<img>` or `<video>`),
+ * respecting `object-fit` (`fill`, `contain`, `cover`, `scale-down`, `none`) and `object-position`.
+ * Clamps overflowing bitmaps (`cover` / `none`) to the element's visible box so grid lines never bleed out.
+ */
 export function calcObjectFitBounds(
     el: HTMLElement,
     natW: number,
@@ -42,11 +75,20 @@ export function calcObjectFitBounds(
         return { left: el.offsetLeft, top: el.offsetTop, width: elW, height: elH };
     }
 
-    const objectFit = window.getComputedStyle(el).objectFit || 'fill';
+    const style = window.getComputedStyle(el);
+    const rawFit = style.objectFit || 'fill';
+    const effectiveFit =
+        rawFit === 'scale-down' ? (natW > elW || natH > elH ? 'contain' : 'none') : rawFit;
+
+    // Under `cover` or `fill`, the visible content fills 100% of the element box (excess is clipped).
+    if (effectiveFit === 'fill' || effectiveFit === 'cover') {
+        return { left: el.offsetLeft, top: el.offsetTop, width: elW, height: elH };
+    }
+
     let renderW = elW;
     let renderH = elH;
 
-    if (objectFit === 'contain' || objectFit === 'scale-down') {
+    if (effectiveFit === 'contain') {
         const natRatio = natW / natH;
         const elRatio = elW / elH;
         if (natRatio > elRatio) {
@@ -56,47 +98,149 @@ export function calcObjectFitBounds(
             renderH = elH;
             renderW = elH * natRatio;
         }
-    } else if (objectFit === 'cover') {
-        const natRatio = natW / natH;
-        const elRatio = elW / elH;
-        if (natRatio > elRatio) {
-            renderH = elH;
-            renderW = elH * natRatio;
-        } else {
-            renderW = elW;
-            renderH = elW / natRatio;
-        }
+    } else if (effectiveFit === 'none') {
+        renderW = natW;
+        renderH = natH;
     }
 
+    const posTokens = (style.objectPosition || '50% 50%').trim().split(/\s+/);
+    const offsetX = parsePositionAxis(posTokens[0], elW - renderW);
+    const offsetY = parsePositionAxis(posTokens[1] ?? posTokens[0], elH - renderH);
+
+    // Intersect rendered bitmap rect with element clipping box [0..elW] x [0..elH]
+    const visLeft = Math.max(0, offsetX);
+    const visTop = Math.max(0, offsetY);
+    const visRight = Math.min(elW, offsetX + renderW);
+    const visBottom = Math.min(elH, offsetY + renderH);
+
+    const width = Math.max(0, visRight - visLeft);
+    const height = Math.max(0, visBottom - visTop);
+
     return {
-        left: el.offsetLeft + (elW - renderW) / 2,
-        top: el.offsetTop + (elH - renderH) / 2,
-        width: renderW,
-        height: renderH,
+        left: el.offsetLeft + visLeft,
+        top: el.offsetTop + visTop,
+        width,
+        height,
     };
 }
 
-// ─── Overlay Rendering ──────────────────────────────────────────────────────
-export function renderGridElement(container: HTMLElement, settings: Settings) {
-    renderGrid(container, settings);
+// ─── Overlay Rendering & Position Sync ───────────────────────────────────────
+export function renderGridElement(
+    container: HTMLElement,
+    settings: Settings,
+    width?: number,
+    height?: number,
+) {
+    renderGrid(container, settings, width, height);
 }
 
-// Position overlay to exactly match element's visible area (accounting for object-fit)
-export function syncOverlayPosition(el: HTMLElement, overlayDiv: HTMLDivElement, natW: number, natH: number) {
+export function syncOverlayPosition(
+    el: HTMLElement,
+    overlayDiv: HTMLDivElement,
+    natW: number,
+    natH: number,
+): boolean {
     const bounds = calcObjectFitBounds(el, natW, natH);
-    if (bounds.width <= 0 || bounds.height <= 0) return;
+    if (bounds.width <= 0 || bounds.height <= 0) return false;
+
+    const prevW = parseFloat(overlayDiv.dataset.cgW || '0');
+    const prevH = parseFloat(overlayDiv.dataset.cgH || '0');
+    const sizeChanged = Math.abs(bounds.width - prevW) > 1 || Math.abs(bounds.height - prevH) > 1;
+
     overlayDiv.style.left = `${bounds.left}px`;
     overlayDiv.style.top = `${bounds.top}px`;
     overlayDiv.style.width = `${bounds.width}px`;
     overlayDiv.style.height = `${bounds.height}px`;
+    overlayDiv.dataset.cgW = String(bounds.width);
+    overlayDiv.dataset.cgH = String(bounds.height);
+
+    return sizeChanged;
+}
+
+export function syncAndRenderOverlay(
+    el: HTMLElement,
+    overlayDiv: HTMLDivElement,
+    natW: number,
+    natH: number,
+    settings: Settings,
+): void {
+    syncOverlayPosition(el, overlayDiv, natW, natH);
+    const w = parseFloat(overlayDiv.dataset.cgW || '0') || el.offsetWidth;
+    const h = parseFloat(overlayDiv.dataset.cgH || '0') || el.offsetHeight;
+    renderGridElement(overlayDiv, settings, w, h);
+}
+
+export function observeMediaResize(
+    el: HTMLElement,
+    overlayDiv: HTMLDivElement,
+    getNaturalSize: () => { width: number; height: number },
+): ResizeObserver {
+    let rafId = 0;
+    const resizeObserver = new ResizeObserver(() => {
+        if (!el.isConnected) {
+            resizeObserver.disconnect();
+            return;
+        }
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+            const nat = getNaturalSize();
+            const sizeChanged = syncOverlayPosition(el, overlayDiv, nat.width, nat.height);
+            if (sizeChanged) {
+                const w = parseFloat(overlayDiv.dataset.cgW || '0') || el.offsetWidth;
+                const h = parseFloat(overlayDiv.dataset.cgH || '0') || el.offsetHeight;
+                renderGridElement(overlayDiv, currentSettings, w, h);
+            }
+        });
+    });
+    resizeObserver.observe(el);
+    return resizeObserver;
+}
+
+// ─── Reference-Counted Parent Inline Style Management ────────────────────────
+export function acquireParentStyles(
+    parent: HTMLElement,
+    modifyPosition: boolean,
+    modifyIsolation: boolean,
+): void {
+    const currentRefs = parseInt(parent.getAttribute(PARENT_REFS_ATTR) || '0', 10) || 0;
+    if (currentRefs === 0) {
+        parent.setAttribute(PARENT_ORIG_POS_ATTR, parent.style.position || '');
+        parent.setAttribute(PARENT_ORIG_ISO_ATTR, parent.style.isolation || '');
+    }
+
+    const computedPos = window.getComputedStyle(parent).position;
+    if (modifyPosition && (computedPos === 'static' || computedPos === '')) {
+        parent.style.position = 'relative';
+    }
+    if (modifyIsolation) {
+        parent.style.isolation = 'isolate';
+    }
+
+    parent.setAttribute(PARENT_REFS_ATTR, String(currentRefs + 1));
+}
+
+export function releaseParentStyles(parent: HTMLElement): void {
+    const currentRefs = parseInt(parent.getAttribute(PARENT_REFS_ATTR) || '0', 10) || 0;
+    if (currentRefs <= 1) {
+        const origPos = parent.getAttribute(PARENT_ORIG_POS_ATTR);
+        const origIso = parent.getAttribute(PARENT_ORIG_ISO_ATTR);
+        if (origPos !== null) parent.style.position = origPos;
+        if (origIso !== null) parent.style.isolation = origIso;
+        parent.removeAttribute(PARENT_REFS_ATTR);
+        parent.removeAttribute(PARENT_ORIG_POS_ATTR);
+        parent.removeAttribute(PARENT_ORIG_ISO_ATTR);
+        return;
+    }
+    parent.setAttribute(PARENT_REFS_ATTR, String(currentRefs - 1));
 }
 
 // ─── Overlay Injection Helpers ───────────────────────────────────────────────
-function createBaseOverlay(el: HTMLElement): { parent: HTMLElement; overlayDiv: HTMLDivElement } | null {
+function createBaseOverlay(
+    el: HTMLElement,
+): { parent: HTMLElement; overlayDiv: HTMLDivElement } | null {
     const parent = el.parentElement;
     if (!parent) return null;
 
-    // Check if this specific element already has an overlay
     if (el.nextElementSibling?.classList.contains(CSS_OVERLAY_ROOT)) return null;
 
     const overlayDiv = document.createElement('div');
@@ -110,12 +254,7 @@ export function createImageOverlay(el: HTMLElement): HTMLDivElement | null {
     const result = createBaseOverlay(el);
     if (!result) return null;
 
-    const parentPosition = window.getComputedStyle(result.parent).position;
-    if (parentPosition === 'static') {
-        result.parent.style.position = 'relative';
-    }
-    result.parent.style.isolation = 'isolate';
-
+    acquireParentStyles(result.parent, true, true);
     return result.overlayDiv;
 }
 
@@ -124,13 +263,9 @@ export function createVideoOverlay(el: HTMLElement): HTMLDivElement | null {
     if (!result) return null;
 
     const elPosition = window.getComputedStyle(el).position;
-    // For absolute/fixed videos (e.g. TikTok), don't modify parent — would break layout
-    if (elPosition !== 'absolute' && elPosition !== 'fixed') {
-        const parentPosition = window.getComputedStyle(result.parent).position;
-        if (parentPosition === 'static') {
-            result.parent.style.position = 'relative';
-        }
-    }
+    // For absolute/fixed videos (e.g. short-form video feeds), avoid modifying parent position
+    const shouldModifyParentPos = elPosition !== 'absolute' && elPosition !== 'fixed';
+    acquireParentStyles(result.parent, shouldModifyParentPos, false);
 
     return result.overlayDiv;
 }
@@ -160,124 +295,188 @@ export function onMutation(callback: MutationCb) {
 }
 
 function renderAll() {
+    setHoverDisplayMode(siteAllowed ? currentSettings.displayMode : 'always');
     renderCallbacks.forEach((cb) => cb());
 }
 
-// ─── User Interaction Detection ─────────────────────────────────────────
+// ─── User Interaction Detection ──────────────────────────────────────────────
 let interactionPending = false;
 const handleInteraction = () => {
-    if (interactionPending) return;
+    if (!siteAllowed || interactionPending) return;
     interactionPending = true;
     setTimeout(() => {
         interactionPending = false;
-        interactionCallbacks.forEach((cb) => cb());
+        if (siteAllowed) {
+            interactionCallbacks.forEach((cb) => cb());
+        }
     }, 500);
 };
 window.addEventListener('scroll', handleInteraction, { passive: true });
 window.addEventListener('click', handleInteraction, { passive: true });
 
-// ─── SPA Navigation Detection ───────────────────────────────────────────────
-// Intercept pushState/replaceState and popstate for SPA route changes
+// ─── Cross-World SPA Navigation Detection ────────────────────────────────────
+// Content scripts execute in the Isolated World, so patching history.pushState cannot see
+// Main-World SPA transitions. Instead we combine the browser Navigation API, popstate/hashchange,
+// and MSG.URL_CHANGED notifications from the background service worker.
 let lastUrl = location.href;
 let navTimer: ReturnType<typeof setTimeout>;
 
-function handleNavigation() {
-    if (location.href === lastUrl) return;
+function triggerNavigationCheck(force = false) {
+    if (!force && location.href === lastUrl) return;
     lastUrl = location.href;
-    // Debounce — give the SPA time to render new DOM content
+    reportHostToBackground();
+    if (!siteAllowed) return;
     clearTimeout(navTimer);
     navTimer = setTimeout(() => {
-        navigateCallbacks.forEach((cb) => cb());
-    }, 500);
+        if (siteAllowed) {
+            navigateCallbacks.forEach((cb) => cb());
+        }
+    }, 400);
 }
 
-// Monkey-patch pushState and replaceState
-const origPushState = history.pushState.bind(history);
-const origReplaceState = history.replaceState.bind(history);
+interface NavigationApiTarget {
+    addEventListener?: (type: string, listener: () => void) => void;
+}
 
-history.pushState = function (...args: Parameters<typeof origPushState>) {
-    origPushState(...args);
-    handleNavigation();
-};
-history.replaceState = function (...args: Parameters<typeof origReplaceState>) {
-    origReplaceState(...args);
-    handleNavigation();
-};
-window.addEventListener('popstate', handleNavigation);
+const navApi = (window as unknown as { navigation?: NavigationApiTarget }).navigation;
+if (navApi && typeof navApi.addEventListener === 'function') {
+    navApi.addEventListener('navigate', () => triggerNavigationCheck());
+}
+window.addEventListener('popstate', () => triggerNavigationCheck());
+window.addEventListener('hashchange', () => triggerNavigationCheck());
 
-// ─── Initialization ─────────────────────────────────────────────────────────
-// Promise that resolves when initShared() completes — other modules await this
-let resolveReady: (allowed: boolean) => void;
-export const ready = new Promise<boolean>((r) => { resolveReady = r; });
-
-// Called once — sets up settings, message handlers, and settings change listener
-export async function initShared(): Promise<boolean> {
-    currentSettings = await getSettings();
-
-    // Check site mode
-    const currentHost = window.location.hostname;
-    if (currentSettings.siteMode === 'block') {
-        if (currentSettings.blockList.some((site: string) => currentHost.includes(site))) { resolveReady(false); return false; }
+function reportHostToBackground() {
+    try {
+        chrome.runtime
+            .sendMessage({
+                type: MSG.SYNC_HOST,
+                hostname: window.location.hostname,
+            })
+            .catch(() => {});
+    } catch {
+        // Extension context may have been invalidated on update
     }
-    if (currentSettings.siteMode === 'allow') {
-        if (!currentSettings.allowList.some((site: string) => currentHost.includes(site))) { resolveReady(false); return false; }
-    }
+}
 
-    // Settings change listener (debounced)
-    let settingsTimer: ReturnType<typeof setTimeout>;
-    onSettingsChanged((newSettings) => {
-        clearTimeout(settingsTimer);
-        settingsTimer = setTimeout(() => {
-            currentSettings = newSettings;
-            renderAll();
-        }, 100);
-    });
-
-    // Tab activation messages
-    chrome.runtime.onMessage.addListener((message: { type: string }) => {
-        if (message.type === MSG.TAB_ACTIVATED) { tabActive = true; return; }
-        if (message.type === MSG.TAB_DEACTIVATED) { tabActive = false; return; }
-
-        if (message.type === MSG.TOGGLE_GRID_ALL) {
-            currentSettings.enabled = !currentSettings.enabled;
-            renderAll();
-            chrome.storage.sync.set({ enabled: currentSettings.enabled });
-            return;
-        }
-        if (message.type === MSG.TOGGLE_LINE_STYLE) {
-            currentSettings.lineStyle = currentSettings.lineStyle === 'solid' ? 'dashed' : 'solid';
-            renderAll();
-            chrome.storage.sync.set({ lineStyle: currentSettings.lineStyle });
-            return;
-        }
-        if (message.type === MSG.TOGGLE_VIDEO) {
-            currentSettings.videoEnabled = !currentSettings.videoEnabled;
-            renderAll();
-            chrome.storage.sync.set({ videoEnabled: currentSettings.videoEnabled });
-            return;
-        }
-        if (message.type === MSG.TOGGLE_COLOR) {
-            const { toggleColorA, toggleColorB } = currentSettings;
-            const newColor = currentSettings.lineColor === toggleColorA ? toggleColorB : toggleColorA;
-            currentSettings.lineColor = newColor;
-            currentSettings.dotColor = newColor;
-            renderAll();
-            chrome.storage.sync.set({ lineColor: newColor, dotColor: newColor });
-            return;
-        }
-    });
-
-    // Start centralized MutationObserver for all modules
+function ensureMutationObserver() {
+    if (observerStarted || !document.body) return;
+    observerStarted = true;
     const mutationObserver = new MutationObserver((mutations) => {
+        if (!siteAllowed) return;
         mutationCallbacks.forEach((cb) => cb(mutations));
     });
     mutationObserver.observe(document.body, {
         childList: true,
         subtree: true,
         attributes: true,
-        attributeFilter: ['src', 'srcset', 'data-src', 'data-lazy-src', 'data-original', 'class', 'poster'],
+        attributeFilter: [
+            'src',
+            'srcset',
+            'data-src',
+            'data-lazy-src',
+            'data-original',
+            'class',
+            'poster',
+        ],
+    });
+}
+
+// ─── Initialization ──────────────────────────────────────────────────────────
+let resolveReady: (allowed: boolean) => void;
+export const ready = new Promise<boolean>((r) => {
+    resolveReady = r;
+});
+
+export async function initShared(): Promise<boolean> {
+    currentSettings = await getSettings();
+    const currentHost = window.location.hostname;
+    siteAllowed = isHostAllowed(currentHost, currentSettings);
+
+    reportHostToBackground();
+    setHoverDisplayMode(siteAllowed ? currentSettings.displayMode : 'always');
+
+    // Register settings listener BEFORE checking siteAllowed so live unblocking works without F5
+    let settingsTimer: ReturnType<typeof setTimeout>;
+    onSettingsChanged((newSettings) => {
+        clearTimeout(settingsTimer);
+        settingsTimer = setTimeout(() => {
+            currentSettings = newSettings;
+            siteAllowed = isHostAllowed(window.location.hostname, currentSettings);
+            if (siteAllowed) {
+                ensureMutationObserver();
+            }
+            renderAll();
+        }, 80);
     });
 
+    // Register message listener BEFORE checking siteAllowed so Popup always receives hostname
+    chrome.runtime.onMessage.addListener(
+        (
+            message: { type?: string },
+            sender,
+            sendResponse: (response?: TabInfoResponse) => void,
+        ) => {
+            if (sender.id !== chrome.runtime.id) return;
+
+            if (message?.type === MSG.GET_TAB_INFO) {
+                sendResponse({
+                    hostname: window.location.hostname,
+                    protocol: window.location.protocol,
+                });
+                return;
+            }
+
+            if (message?.type === MSG.TAB_ACTIVATED) {
+                tabActive = true;
+                reportHostToBackground();
+                return;
+            }
+            if (message?.type === MSG.TAB_DEACTIVATED) {
+                tabActive = false;
+                return;
+            }
+            if (message?.type === MSG.URL_CHANGED) {
+                triggerNavigationCheck(true);
+                return;
+            }
+
+            if (!siteAllowed) return;
+
+            if (message?.type === MSG.TOGGLE_GRID_ALL) {
+                currentSettings.enabled = !currentSettings.enabled;
+                renderAll();
+                chrome.storage.sync.set({ enabled: currentSettings.enabled });
+                return;
+            }
+            if (message?.type === MSG.TOGGLE_LINE_STYLE) {
+                currentSettings.lineStyle =
+                    currentSettings.lineStyle === 'solid' ? 'dashed' : 'solid';
+                renderAll();
+                chrome.storage.sync.set({ lineStyle: currentSettings.lineStyle });
+                return;
+            }
+            if (message?.type === MSG.TOGGLE_VIDEO) {
+                currentSettings.videoEnabled = !currentSettings.videoEnabled;
+                renderAll();
+                chrome.storage.sync.set({ videoEnabled: currentSettings.videoEnabled });
+                return;
+            }
+            if (message?.type === MSG.TOGGLE_COLOR) {
+                const { toggleColorA, toggleColorB } = currentSettings;
+                const newColor =
+                    currentSettings.lineColor === toggleColorA ? toggleColorB : toggleColorA;
+                currentSettings.lineColor = newColor;
+                currentSettings.dotColor = newColor;
+                renderAll();
+                chrome.storage.sync.set({ lineColor: newColor, dotColor: newColor });
+            }
+        },
+    );
+
+    if (siteAllowed) {
+        ensureMutationObserver();
+    }
+
     resolveReady(true);
-    return true;
+    return siteAllowed;
 }

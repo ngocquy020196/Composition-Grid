@@ -1,28 +1,66 @@
-import React, { useState } from 'react';
-import App from '../popup/App';
-import { SiteMode } from '../types';
+import React, { useEffect, useState } from 'react';
+import type { SiteMode } from '../types';
 import { useSettings } from '../hooks/useSettings';
+import { useLocale } from '../hooks/useLocale';
+import { openExtensionSettingsPage } from '../utils/extension-tabs';
+import { normalizeHost } from '../utils/site-rules';
 import { t } from '../i18n';
+import { CloseIcon } from '../components/icons';
+import { BrandHeader, SettingsPanel } from '../components/settings-panel';
 
 const SITE_MODES: SiteMode[] = ['all', 'block', 'allow'];
-const MODE_LABELS = { all: 'siteModeAll', block: 'siteModeBlock', allow: 'siteModeAllow' } as const;
-const MODE_DESCS = { all: 'siteModeAllDesc', block: 'siteModeBlockDesc', allow: 'siteModeAllowDesc' } as const;
+const MODE_LABELS = {
+    all: 'siteModeAll',
+    block: 'siteModeBlock',
+    allow: 'siteModeAllow',
+} as const;
+const MODE_DESCS = {
+    all: 'siteModeAllDesc',
+    block: 'siteModeBlockDesc',
+    allow: 'siteModeAllowDesc',
+} as const;
 
 const Options: React.FC = () => {
-    const initialTab = window.location.hash === '#sites' ? 'sites' : 'settings';
-    const [activeTab, setActiveTab] = useState<'settings' | 'sites'>(initialTab);
-    const { settings, loaded, update } = useSettings();
+    const [activeTab, setActiveTab] = useState<'settings' | 'sites'>(() =>
+        window.location.hash === '#sites' ? 'sites' : 'settings',
+    );
+    const { settings, loaded, update, reset } = useSettings();
     const [newSite, setNewSite] = useState('');
-    const lang: 'auto' | 'en' = settings.forceEnglish ? 'en' : 'auto';
+    const [fileAccessAllowed, setFileAccessAllowed] = useState<boolean | null>(null);
+    const lang = useLocale(settings.language);
+
+    useEffect(() => {
+        document.documentElement.dataset.theme = settings.theme;
+    }, [settings.theme]);
+
+    useEffect(() => {
+        const handleHashChange = () => {
+            setActiveTab(window.location.hash === '#sites' ? 'sites' : 'settings');
+        };
+        window.addEventListener('hashchange', handleHashChange);
+        return () => window.removeEventListener('hashchange', handleHashChange);
+    }, []);
+
+    useEffect(() => {
+        if (typeof chrome !== 'undefined' && chrome.extension?.isAllowedFileSchemeAccess) {
+            chrome.extension.isAllowedFileSchemeAccess((allowed) => {
+                setFileAccessAllowed(Boolean(allowed));
+            });
+        }
+    }, []);
 
     if (!loaded) return null;
 
-    // Get the active list based on current mode
     const listKey = settings.siteMode === 'block' ? 'blockList' : 'allowList';
     const currentList = settings.siteMode === 'block' ? settings.blockList : settings.allowList;
 
+    const switchTab = (tab: 'settings' | 'sites') => {
+        setActiveTab(tab);
+        window.history.replaceState(null, '', tab === 'sites' ? '#sites' : '#');
+    };
+
     const addSite = () => {
-        const site = newSite.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+        const site = normalizeHost(newSite);
         if (!site) return;
         if (currentList.includes(site)) {
             setNewSite('');
@@ -33,38 +71,54 @@ const Options: React.FC = () => {
     };
 
     const removeSite = (site: string) => {
-        update(listKey, currentList.filter((s) => s !== site));
+        update(
+            listKey,
+            currentList.filter((s) => s !== site),
+        );
     };
 
     return (
         <div className="options-wrapper">
-            {/* Tab bar */}
             <div className="tab-bar">
                 <button
+                    type="button"
                     className={activeTab === 'settings' ? 'tab-active' : ''}
-                    onClick={() => setActiveTab('settings')}
+                    onClick={() => switchTab('settings')}
                 >
                     {t('appName', lang)}
                 </button>
                 <button
+                    type="button"
                     className={activeTab === 'sites' ? 'tab-active' : ''}
-                    onClick={() => setActiveTab('sites')}
+                    onClick={() => switchTab('sites')}
                 >
                     {t('tabSiteRules', lang)}
                 </button>
             </div>
 
-            {/* Settings tab — reuse popup App */}
-            {activeTab === 'settings' && <App />}
+            {activeTab === 'settings' && (
+                <div className="popup-container">
+                    <BrandHeader lang={lang} />
 
-            {/* Site rules tab */}
+                    <SettingsPanel
+                        settings={settings}
+                        lang={lang}
+                        update={update}
+                        onReset={reset}
+                        onOpenSiteRules={() => switchTab('sites')}
+                        fileAccessAllowed={fileAccessAllowed}
+                        onOpenExtensionSettings={openExtensionSettingsPage}
+                    />
+                </div>
+            )}
+
             {activeTab === 'sites' && (
                 <div className="popup-container">
-                    {/* Mode selector */}
                     <div className="mode-selector">
                         {SITE_MODES.map((mode) => (
                             <button
                                 key={mode}
+                                type="button"
                                 className={`mode-btn ${settings.siteMode === mode ? 'mode-active' : ''}`}
                                 onClick={() => update('siteMode', mode)}
                             >
@@ -73,43 +127,44 @@ const Options: React.FC = () => {
                         ))}
                     </div>
 
-                    {/* Mode description */}
                     <p className="ignored-sites-desc">{t(MODE_DESCS[settings.siteMode], lang)}</p>
 
-                    {/* Site list (only when block or allow) */}
                     {settings.siteMode !== 'all' && (
                         <>
                             <div className="add-site-row">
                                 <input
                                     type="text"
                                     placeholder={t('siteInputPlaceholder', lang)}
+                                    aria-label={t('siteInputPlaceholder', lang)}
                                     value={newSite}
                                     onChange={(e) => setNewSite(e.target.value)}
                                     onKeyDown={(e) => e.key === 'Enter' && addSite()}
                                 />
-                                <button className="add-site-btn" onClick={addSite}>
+                                <button type="button" className="add-site-btn" onClick={addSite}>
                                     {t('addSite', lang)}
                                 </button>
                             </div>
 
-                            <div className="site-list">
-                                {currentList.length === 0 ? (
-                                    <div className="empty-state">{t('noSites', lang)}</div>
-                                ) : (
-                                    currentList.map((site) => (
+                            {currentList.length === 0 ? (
+                                <div className="empty-state">{t('noSites', lang)}</div>
+                            ) : (
+                                <div className="site-list">
+                                    {currentList.map((site) => (
                                         <div key={site} className="site-item">
                                             <span>{site}</span>
                                             <button
+                                                type="button"
                                                 className="site-remove-btn"
                                                 onClick={() => removeSite(site)}
                                                 title={t('remove', lang)}
+                                                aria-label={t('remove', lang)}
                                             >
-                                                ×
+                                                <CloseIcon size={12} />
                                             </button>
                                         </div>
-                                    ))
-                                )}
-                            </div>
+                                    ))}
+                                </div>
+                            )}
                         </>
                     )}
                 </div>

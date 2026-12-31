@@ -4,4 +4,15 @@
     pointer-events: none !important;
     z-index: 9999 !important;
     box-sizing: border-box !important;
+    transition: opacity 0.14s ease;
+}
+
+html.cg-mode-hover .cg-grid-overlay-root:not(.cg-hover-visible) {
+    opacity: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cg-grid-overlay-root {
+        transition: none !important;
+    }
 }

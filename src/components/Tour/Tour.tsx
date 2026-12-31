@@ -1,9 +1,10 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
+import type { LocaleCode } from '../../types';
 import { t } from '../../i18n';
 import { TOUR_STEPS } from './tourSteps';
 
 interface TourProps {
-    lang: 'auto' | 'en';
+    lang: LocaleCode;
     onComplete: () => void;
 }
 
@@ -56,7 +57,7 @@ const Tour: React.FC<TourProps> = ({ lang, onComplete }) => {
 
         const arrowLeft = Math.max(
             20,
-            Math.min(rect.left + rect.width / 2 - left - ARROW, TIP_W - 40)
+            Math.min(rect.left + rect.width / 2 - left - ARROW, TIP_W - 40),
         );
 
         setLayout({

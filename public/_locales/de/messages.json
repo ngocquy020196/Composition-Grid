@@ -30,7 +30,7 @@
         "message": "Fibonacci-Spirale"
     },
     "triangle": {
-        "message": "Dreieck"
+        "message": "Goldenes Dreieck"
     },
     "fifths": {
         "message": "Fünftel"
@@ -38,8 +38,62 @@
     "center": {
         "message": "Mitte"
     },
+    "diagonal": {
+        "message": "Diagonale"
+    },
+    "aspect": {
+        "message": "Seitenverhältnis"
+    },
     "spiralOrientation": {
         "message": "Spiralrichtung"
+    },
+    "triangleOrientation": {
+        "message": "Dreiecksrichtung"
+    },
+    "triangleSlash": {
+        "message": "Unten-Links nach Oben-Rechts"
+    },
+    "triangleBackslash": {
+        "message": "Oben-Links nach Unten-Rechts"
+    },
+    "diagonalMode": {
+        "message": "Diagonalstil"
+    },
+    "diagonalCross": {
+        "message": "Ecken"
+    },
+    "diagonal45": {
+        "message": "45°"
+    },
+    "aspectRatioPreset": {
+        "message": "Rahmenformat"
+    },
+    "displayMode": {
+        "message": "Anzeige"
+    },
+    "modeAlways": {
+        "message": "Immer"
+    },
+    "modeHover": {
+        "message": "Hover"
+    },
+    "modeAltHover": {
+        "message": "Alt + Hover"
+    },
+    "autoContrast": {
+        "message": "Autokontrast"
+    },
+    "ariaToggleAutoContrast": {
+        "message": "Autokontrast umschalten"
+    },
+    "currentSite": {
+        "message": "Aktuelle Seite"
+    },
+    "ariaToggleCurrentSite": {
+        "message": "Raster auf aktueller Seite umschalten"
+    },
+    "localFileAccess": {
+        "message": "Lokale Dateien (file://)"
     },
     "toggleGrid": {
         "message": "Kompositionsraster umschalten"
@@ -115,6 +169,9 @@
     },
     "language": {
         "message": "Sprache"
+    },
+    "langAuto": {
+        "message": "Automatisch"
     },
     "enabled": {
         "message": "Ein"

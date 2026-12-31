@@ -30,7 +30,7 @@
         "message": "費波那契螺旋"
     },
     "triangle": {
-        "message": "三角形"
+        "message": "黃金三角形"
     },
     "fifths": {
         "message": "五分法"
@@ -38,8 +38,62 @@
     "center": {
         "message": "中心"
     },
+    "diagonal": {
+        "message": "對角線"
+    },
+    "aspect": {
+        "message": "畫幅比例"
+    },
     "spiralOrientation": {
         "message": "螺旋方向"
+    },
+    "triangleOrientation": {
+        "message": "三角形方向"
+    },
+    "triangleSlash": {
+        "message": "左下至右上"
+    },
+    "triangleBackslash": {
+        "message": "左上至右下"
+    },
+    "diagonalMode": {
+        "message": "對角線樣式"
+    },
+    "diagonalCross": {
+        "message": "對角"
+    },
+    "diagonal45": {
+        "message": "45°"
+    },
+    "aspectRatioPreset": {
+        "message": "畫框比例"
+    },
+    "displayMode": {
+        "message": "顯示模式"
+    },
+    "modeAlways": {
+        "message": "始終"
+    },
+    "modeHover": {
+        "message": "懸停"
+    },
+    "modeAltHover": {
+        "message": "Alt + 懸停"
+    },
+    "autoContrast": {
+        "message": "自動對比"
+    },
+    "ariaToggleAutoContrast": {
+        "message": "切換自動對比度"
+    },
+    "currentSite": {
+        "message": "目前網站"
+    },
+    "ariaToggleCurrentSite": {
+        "message": "切換目前網站的網格"
+    },
+    "localFileAccess": {
+        "message": "本機檔案 (file://)"
     },
     "toggleGrid": {
         "message": "切換構圖網格"
@@ -115,6 +169,9 @@
     },
     "language": {
         "message": "語言"
+    },
+    "langAuto": {
+        "message": "自動"
     },
     "enabled": {
         "message": "開"

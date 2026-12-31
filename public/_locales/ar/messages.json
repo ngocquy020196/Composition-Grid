@@ -30,7 +30,7 @@
         "message": "حلزون فيبوناتشي"
     },
     "triangle": {
-        "message": "مثلث"
+        "message": "المثلث الذهبي"
     },
     "fifths": {
         "message": "قاعدة الأخماس"
@@ -38,8 +38,62 @@
     "center": {
         "message": "المنتصف"
     },
+    "diagonal": {
+        "message": "قطري"
+    },
+    "aspect": {
+        "message": "نسبة العرض"
+    },
     "spiralOrientation": {
         "message": "اتجاه الحلزون"
+    },
+    "triangleOrientation": {
+        "message": "اتجاه المثلث"
+    },
+    "triangleSlash": {
+        "message": "أسفل-يسار إلى أعلى-يمين"
+    },
+    "triangleBackslash": {
+        "message": "أعلى-يسار إلى أسفل-يمين"
+    },
+    "diagonalMode": {
+        "message": "نمط القطر"
+    },
+    "diagonalCross": {
+        "message": "الزوايا"
+    },
+    "diagonal45": {
+        "message": "45°"
+    },
+    "aspectRatioPreset": {
+        "message": "نسبة الإطار"
+    },
+    "displayMode": {
+        "message": "وضع العرض"
+    },
+    "modeAlways": {
+        "message": "دائماً"
+    },
+    "modeHover": {
+        "message": "عند التمرير"
+    },
+    "modeAltHover": {
+        "message": "Alt + تمرير"
+    },
+    "autoContrast": {
+        "message": "تباين تلقائي"
+    },
+    "ariaToggleAutoContrast": {
+        "message": "تبديل التباين التلقائي"
+    },
+    "currentSite": {
+        "message": "الموقع الحالي"
+    },
+    "ariaToggleCurrentSite": {
+        "message": "تبديل الشبكة في الموقع الحالي"
+    },
+    "localFileAccess": {
+        "message": "ملفات محلية (file://)"
     },
     "toggleGrid": {
         "message": "تبديل شبكة التكوين"
@@ -115,6 +169,9 @@
     },
     "language": {
         "message": "اللغة"
+    },
+    "langAuto": {
+        "message": "تلقائي"
     },
     "enabled": {
         "message": "تشغيل"

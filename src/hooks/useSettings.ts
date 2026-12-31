@@ -7,7 +7,20 @@ const DEBOUNCE_MS = 300;
 export function useSettings() {
     const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
     const [loaded, setLoaded] = useState(false);
-    const debounceTimers = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
+    const debounceTimers = useRef<Map<keyof Settings, ReturnType<typeof setTimeout>>>(new Map());
+    const pendingPatch = useRef<Partial<Settings>>({});
+
+    const flushPending = useCallback(() => {
+        debounceTimers.current.forEach((timer) => clearTimeout(timer));
+        debounceTimers.current.clear();
+
+        const keys = Object.keys(pendingPatch.current) as (keyof Settings)[];
+        if (keys.length === 0) return;
+
+        const patch = { ...pendingPatch.current };
+        pendingPatch.current = {};
+        void saveSettings(patch);
+    }, []);
 
     useEffect(() => {
         getSettings().then((s) => {
@@ -16,36 +29,68 @@ export function useSettings() {
         });
 
         const unsubscribe = onSettingsChanged((newSettings) => {
-            setSettings(newSettings);
+            setSettings((prev) => ({
+                ...prev,
+                ...newSettings,
+                // Preserve any local slider/toggle changes still waiting to flush
+                ...pendingPatch.current,
+            }));
         });
+
+        const handleVisibilityChange = () => {
+            if (document.visibilityState === 'hidden') {
+                flushPending();
+            }
+        };
+
+        window.addEventListener('pagehide', flushPending);
+        document.addEventListener('visibilitychange', handleVisibilityChange);
 
         return () => {
             unsubscribe();
-            // Flush all pending debounced saves on unmount
-            debounceTimers.current.forEach((timer) => clearTimeout(timer));
+            window.removeEventListener('pagehide', flushPending);
+            document.removeEventListener('visibilitychange', handleVisibilityChange);
+            flushPending();
         };
-    }, []);
+    }, [flushPending]);
 
     const update = useCallback(<K extends keyof Settings>(key: K, value: Settings[K]) => {
-        // Update local state immediately for responsive UI
         setSettings((prev) => ({ ...prev, [key]: value }));
+        pendingPatch.current[key] = value;
 
-        // Debounce the storage write to avoid Chrome rate limits
         const existing = debounceTimers.current.get(key);
         if (existing) clearTimeout(existing);
 
         debounceTimers.current.set(
             key,
             setTimeout(() => {
-                saveSettings({ [key]: value });
                 debounceTimers.current.delete(key);
-            }, DEBOUNCE_MS)
+                delete pendingPatch.current[key];
+                void saveSettings({ [key]: value });
+            }, DEBOUNCE_MS),
         );
     }, []);
-    const reset = useCallback(() => {
-        setSettings(DEFAULT_SETTINGS);
-        saveSettings(DEFAULT_SETTINGS);
+
+    const updateMany = useCallback((patch: Partial<Settings>) => {
+        setSettings((prev) => ({ ...prev, ...patch }));
+        for (const key of Object.keys(patch) as (keyof Settings)[]) {
+            const existing = debounceTimers.current.get(key);
+            if (existing) {
+                clearTimeout(existing);
+                debounceTimers.current.delete(key);
+            }
+            delete pendingPatch.current[key];
+        }
+        void saveSettings(patch);
     }, []);
 
-    return { settings, loaded, update, reset };
+    const reset = useCallback(() => {
+        debounceTimers.current.forEach((timer) => clearTimeout(timer));
+        debounceTimers.current.clear();
+        pendingPatch.current = {};
+        setSettings(DEFAULT_SETTINGS);
+        void saveSettings(DEFAULT_SETTINGS);
+    }, []);
+
+    return { settings, loaded, update, updateMany, reset, flushPending };
 }

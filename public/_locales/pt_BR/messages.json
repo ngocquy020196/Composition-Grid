@@ -30,7 +30,7 @@
         "message": "Espiral de Fibonacci"
     },
     "triangle": {
-        "message": "Triângulo"
+        "message": "Triângulo Áureo"
     },
     "fifths": {
         "message": "Quintos"
@@ -38,8 +38,62 @@
     "center": {
         "message": "Centro"
     },
+    "diagonal": {
+        "message": "Diagonal"
+    },
+    "aspect": {
+        "message": "Proporção"
+    },
     "spiralOrientation": {
         "message": "Direção da espiral"
+    },
+    "triangleOrientation": {
+        "message": "Direção do Triângulo"
+    },
+    "triangleSlash": {
+        "message": "Inferior-Esq para Superior-Dir"
+    },
+    "triangleBackslash": {
+        "message": "Superior-Esq para Inferior-Dir"
+    },
+    "diagonalMode": {
+        "message": "Estilo Diagonal"
+    },
+    "diagonalCross": {
+        "message": "Cantos"
+    },
+    "diagonal45": {
+        "message": "45°"
+    },
+    "aspectRatioPreset": {
+        "message": "Proporção do Quadro"
+    },
+    "displayMode": {
+        "message": "Exibição"
+    },
+    "modeAlways": {
+        "message": "Sempre"
+    },
+    "modeHover": {
+        "message": "Ao Apontar"
+    },
+    "modeAltHover": {
+        "message": "Alt + Apontar"
+    },
+    "autoContrast": {
+        "message": "Contraste Auto"
+    },
+    "ariaToggleAutoContrast": {
+        "message": "Alternar contraste automático"
+    },
+    "currentSite": {
+        "message": "Site Atual"
+    },
+    "ariaToggleCurrentSite": {
+        "message": "Alternar grade no site atual"
+    },
+    "localFileAccess": {
+        "message": "Arquivos Locais (file://)"
     },
     "toggleGrid": {
         "message": "Alternar grade de composição"
@@ -115,6 +169,9 @@
     },
     "language": {
         "message": "Idioma"
+    },
+    "langAuto": {
+        "message": "Automático"
     },
     "enabled": {
         "message": "Ativado"

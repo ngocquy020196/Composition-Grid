@@ -30,7 +30,7 @@
         "message": "फिबोनैचि सर्पिल"
     },
     "triangle": {
-        "message": "त्रिभुज"
+        "message": "स्वर्ण त्रिभुज"
     },
     "fifths": {
         "message": "पंचमांश"
@@ -38,8 +38,62 @@
     "center": {
         "message": "केंद्र"
     },
+    "diagonal": {
+        "message": "विकर्ण"
+    },
+    "aspect": {
+        "message": "आस्पेक्ट अनुपात"
+    },
     "spiralOrientation": {
         "message": "सर्पिल दिशा"
+    },
+    "triangleOrientation": {
+        "message": "त्रिभुज दिशा"
+    },
+    "triangleSlash": {
+        "message": "नीचे-बाएँ से ऊपर-दाएँ"
+    },
+    "triangleBackslash": {
+        "message": "ऊपर-बाएँ से नीचे-दाएँ"
+    },
+    "diagonalMode": {
+        "message": "विकर्ण शैली"
+    },
+    "diagonalCross": {
+        "message": "कोने"
+    },
+    "diagonal45": {
+        "message": "45°"
+    },
+    "aspectRatioPreset": {
+        "message": "फ़्रेम अनुपात"
+    },
+    "displayMode": {
+        "message": "प्रदर्शन मोड"
+    },
+    "modeAlways": {
+        "message": "हमेशा"
+    },
+    "modeHover": {
+        "message": "होवर"
+    },
+    "modeAltHover": {
+        "message": "Alt + होवर"
+    },
+    "autoContrast": {
+        "message": "ऑटो कॉन्ट्रास्ट"
+    },
+    "ariaToggleAutoContrast": {
+        "message": "ऑटो कॉन्ट्रास्ट टॉगल करें"
+    },
+    "currentSite": {
+        "message": "वर्तमान साइट"
+    },
+    "ariaToggleCurrentSite": {
+        "message": "वर्तमान साइट पर ग्रिड टॉगल करें"
+    },
+    "localFileAccess": {
+        "message": "लोकल फ़ाइलें (file://)"
     },
     "toggleGrid": {
         "message": "कंपोज़िशन ग्रिड टॉगल करें"
@@ -115,6 +169,9 @@
     },
     "language": {
         "message": "भाषा"
+    },
+    "langAuto": {
+        "message": "स्वतः"
     },
     "enabled": {
         "message": "चालू"

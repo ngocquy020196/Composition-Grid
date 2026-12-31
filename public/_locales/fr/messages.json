@@ -30,7 +30,7 @@
         "message": "Spirale de Fibonacci"
     },
     "triangle": {
-        "message": "Triangle"
+        "message": "Triangle d'Or"
     },
     "fifths": {
         "message": "Règle des cinquièmes"
@@ -38,8 +38,62 @@
     "center": {
         "message": "Centre"
     },
+    "diagonal": {
+        "message": "Diagonale"
+    },
+    "aspect": {
+        "message": "Format"
+    },
     "spiralOrientation": {
         "message": "Sens de la spirale"
+    },
+    "triangleOrientation": {
+        "message": "Sens du Triangle"
+    },
+    "triangleSlash": {
+        "message": "Bas-Gauche vers Haut-Droite"
+    },
+    "triangleBackslash": {
+        "message": "Haut-Gauche vers Bas-Droite"
+    },
+    "diagonalMode": {
+        "message": "Style Diagonale"
+    },
+    "diagonalCross": {
+        "message": "Coins"
+    },
+    "diagonal45": {
+        "message": "45°"
+    },
+    "aspectRatioPreset": {
+        "message": "Ratio du Cadre"
+    },
+    "displayMode": {
+        "message": "Affichage"
+    },
+    "modeAlways": {
+        "message": "Toujours"
+    },
+    "modeHover": {
+        "message": "Survol"
+    },
+    "modeAltHover": {
+        "message": "Alt + Survol"
+    },
+    "autoContrast": {
+        "message": "Contraste Auto"
+    },
+    "ariaToggleAutoContrast": {
+        "message": "Basculer le contraste automatique"
+    },
+    "currentSite": {
+        "message": "Site Actuel"
+    },
+    "ariaToggleCurrentSite": {
+        "message": "Basculer la grille sur le site actuel"
+    },
+    "localFileAccess": {
+        "message": "Fichiers Locaux (file://)"
     },
     "toggleGrid": {
         "message": "Activer/désactiver la grille de composition"
@@ -115,6 +169,9 @@
     },
     "language": {
         "message": "Langue"
+    },
+    "langAuto": {
+        "message": "Auto"
     },
     "enabled": {
         "message": "Activé"

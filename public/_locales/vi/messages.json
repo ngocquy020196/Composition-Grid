@@ -30,7 +30,7 @@
         "message": "Xoắn Ốc Fibonacci"
     },
     "triangle": {
-        "message": "Tam Giác"
+        "message": "Tam Giác Vàng"
     },
     "fifths": {
         "message": "Quy Tắc 1/5"
@@ -38,8 +38,62 @@
     "center": {
         "message": "Tâm Đối Xứng"
     },
+    "diagonal": {
+        "message": "Đường Chéo"
+    },
+    "aspect": {
+        "message": "Khung Tỷ Lệ"
+    },
     "spiralOrientation": {
         "message": "Hướng Xoắn Ốc"
+    },
+    "triangleOrientation": {
+        "message": "Hướng Tam Giác"
+    },
+    "triangleSlash": {
+        "message": "Dưới-Trái lên Trên-Phải"
+    },
+    "triangleBackslash": {
+        "message": "Trên-Trái xuống Dưới-Phải"
+    },
+    "diagonalMode": {
+        "message": "Kiểu Đường Chéo"
+    },
+    "diagonalCross": {
+        "message": "Nối Góc"
+    },
+    "diagonal45": {
+        "message": "Góc 45°"
+    },
+    "aspectRatioPreset": {
+        "message": "Tỷ Lệ Khung"
+    },
+    "displayMode": {
+        "message": "Hiển Thị"
+    },
+    "modeAlways": {
+        "message": "Luôn Hiện"
+    },
+    "modeHover": {
+        "message": "Rê Chuột"
+    },
+    "modeAltHover": {
+        "message": "Alt + Rê"
+    },
+    "autoContrast": {
+        "message": "Viền Tương Phản"
+    },
+    "ariaToggleAutoContrast": {
+        "message": "Bật/tắt viền tương phản"
+    },
+    "currentSite": {
+        "message": "Trang Hiện Tại"
+    },
+    "ariaToggleCurrentSite": {
+        "message": "Bật/tắt lưới trên trang hiện tại"
+    },
+    "localFileAccess": {
+        "message": "Tệp Nội Bộ (file://)"
     },
     "toggleGrid": {
         "message": "Bật/Tắt Lưới Bố Cục"
@@ -115,6 +169,9 @@
     },
     "language": {
         "message": "Ngôn Ngữ"
+    },
+    "langAuto": {
+        "message": "Tự Động"
     },
     "enabled": {
         "message": "Bật"

@@ -30,7 +30,7 @@
         "message": "Спираль Фибоначчи"
     },
     "triangle": {
-        "message": "Треугольник"
+        "message": "Золотой Треугольник"
     },
     "fifths": {
         "message": "Правило пятых"
@@ -38,8 +38,62 @@
     "center": {
         "message": "Центр"
     },
+    "diagonal": {
+        "message": "Диагональ"
+    },
+    "aspect": {
+        "message": "Формат Кадра"
+    },
     "spiralOrientation": {
         "message": "Направление спирали"
+    },
+    "triangleOrientation": {
+        "message": "Направление Треугольника"
+    },
+    "triangleSlash": {
+        "message": "Снизу-Слева Вверх-Вправо"
+    },
+    "triangleBackslash": {
+        "message": "Сверху-Слева Вниз-Вправо"
+    },
+    "diagonalMode": {
+        "message": "Тип Диагонали"
+    },
+    "diagonalCross": {
+        "message": "Углы"
+    },
+    "diagonal45": {
+        "message": "45°"
+    },
+    "aspectRatioPreset": {
+        "message": "Соотношение Сторон"
+    },
+    "displayMode": {
+        "message": "Отображение"
+    },
+    "modeAlways": {
+        "message": "Всегда"
+    },
+    "modeHover": {
+        "message": "Наведение"
+    },
+    "modeAltHover": {
+        "message": "Alt + Наведение"
+    },
+    "autoContrast": {
+        "message": "Автоконтраст"
+    },
+    "ariaToggleAutoContrast": {
+        "message": "Переключить автоконтраст"
+    },
+    "currentSite": {
+        "message": "Текущий Сайт"
+    },
+    "ariaToggleCurrentSite": {
+        "message": "Переключить сетку на текущем сайте"
+    },
+    "localFileAccess": {
+        "message": "Локальные Файлы (file://)"
     },
     "toggleGrid": {
         "message": "Переключить сетку композиции"
@@ -115,6 +169,9 @@
     },
     "language": {
         "message": "Язык"
+    },
+    "langAuto": {
+        "message": "Авто"
     },
     "enabled": {
         "message": "Вкл"

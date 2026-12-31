@@ -30,7 +30,7 @@
         "message": "Spiral Fibonacci"
     },
     "triangle": {
-        "message": "Segitiga"
+        "message": "Segitiga Emas"
     },
     "fifths": {
         "message": "Seperlima"
@@ -38,8 +38,62 @@
     "center": {
         "message": "Tengah"
     },
+    "diagonal": {
+        "message": "Diagonal"
+    },
+    "aspect": {
+        "message": "Rasio Aspek"
+    },
     "spiralOrientation": {
         "message": "Arah Spiral"
+    },
+    "triangleOrientation": {
+        "message": "Arah Segitiga"
+    },
+    "triangleSlash": {
+        "message": "Kiri-Bawah ke Kanan-Atas"
+    },
+    "triangleBackslash": {
+        "message": "Kiri-Atas ke Kanan-Bawah"
+    },
+    "diagonalMode": {
+        "message": "Gaya Diagonal"
+    },
+    "diagonalCross": {
+        "message": "Sudut"
+    },
+    "diagonal45": {
+        "message": "45°"
+    },
+    "aspectRatioPreset": {
+        "message": "Rasio Bingkai"
+    },
+    "displayMode": {
+        "message": "Mode Tampil"
+    },
+    "modeAlways": {
+        "message": "Selalu"
+    },
+    "modeHover": {
+        "message": "Arahkan"
+    },
+    "modeAltHover": {
+        "message": "Alt + Arahkan"
+    },
+    "autoContrast": {
+        "message": "Kontras Otomatis"
+    },
+    "ariaToggleAutoContrast": {
+        "message": "Alihkan kontras otomatis"
+    },
+    "currentSite": {
+        "message": "Situs Saat Ini"
+    },
+    "ariaToggleCurrentSite": {
+        "message": "Alihkan kisi di situs saat ini"
+    },
+    "localFileAccess": {
+        "message": "File Lokal (file://)"
     },
     "toggleGrid": {
         "message": "Alihkan Composition Grid"
@@ -115,6 +169,9 @@
     },
     "language": {
         "message": "Bahasa"
+    },
+    "langAuto": {
+        "message": "Otomatis"
     },
     "enabled": {
         "message": "Aktif"

@@ -30,7 +30,7 @@
         "message": "斐波那契螺旋"
     },
     "triangle": {
-        "message": "三角形"
+        "message": "黄金三角形"
     },
     "fifths": {
         "message": "五分法"
@@ -38,8 +38,62 @@
     "center": {
         "message": "中心"
     },
+    "diagonal": {
+        "message": "对角线"
+    },
+    "aspect": {
+        "message": "画幅比例"
+    },
     "spiralOrientation": {
         "message": "螺旋方向"
+    },
+    "triangleOrientation": {
+        "message": "三角形方向"
+    },
+    "triangleSlash": {
+        "message": "左下至右上"
+    },
+    "triangleBackslash": {
+        "message": "左上至右下"
+    },
+    "diagonalMode": {
+        "message": "对角线样式"
+    },
+    "diagonalCross": {
+        "message": "对角"
+    },
+    "diagonal45": {
+        "message": "45°"
+    },
+    "aspectRatioPreset": {
+        "message": "画框比例"
+    },
+    "displayMode": {
+        "message": "显示模式"
+    },
+    "modeAlways": {
+        "message": "始终"
+    },
+    "modeHover": {
+        "message": "悬停"
+    },
+    "modeAltHover": {
+        "message": "Alt + 悬停"
+    },
+    "autoContrast": {
+        "message": "自动对比"
+    },
+    "ariaToggleAutoContrast": {
+        "message": "切换自动对比度"
+    },
+    "currentSite": {
+        "message": "当前网站"
+    },
+    "ariaToggleCurrentSite": {
+        "message": "切换当前网站的网格"
+    },
+    "localFileAccess": {
+        "message": "本地文件 (file://)"
     },
     "toggleGrid": {
         "message": "切换构图网格"
@@ -115,6 +169,9 @@
     },
     "language": {
         "message": "语言"
+    },
+    "langAuto": {
+        "message": "自动"
     },
     "enabled": {
         "message": "开"

@@ -30,7 +30,7 @@
         "message": "피보나치 나선"
     },
     "triangle": {
-        "message": "삼각형"
+        "message": "황금 삼각형"
     },
     "fifths": {
         "message": "오분할"
@@ -38,8 +38,62 @@
     "center": {
         "message": "중앙"
     },
+    "diagonal": {
+        "message": "대각선"
+    },
+    "aspect": {
+        "message": "화면 비율"
+    },
     "spiralOrientation": {
         "message": "나선 방향"
+    },
+    "triangleOrientation": {
+        "message": "삼각형 방향"
+    },
+    "triangleSlash": {
+        "message": "좌측 하단에서 우측 상단"
+    },
+    "triangleBackslash": {
+        "message": "좌측 상단에서 우측 하단"
+    },
+    "diagonalMode": {
+        "message": "대각선 방식"
+    },
+    "diagonalCross": {
+        "message": "모서리"
+    },
+    "diagonal45": {
+        "message": "45°"
+    },
+    "aspectRatioPreset": {
+        "message": "프레임 비율"
+    },
+    "displayMode": {
+        "message": "표시 모드"
+    },
+    "modeAlways": {
+        "message": "항상"
+    },
+    "modeHover": {
+        "message": "마우스 오버"
+    },
+    "modeAltHover": {
+        "message": "Alt + 오버"
+    },
+    "autoContrast": {
+        "message": "자동 대비"
+    },
+    "ariaToggleAutoContrast": {
+        "message": "자동 대비 전환"
+    },
+    "currentSite": {
+        "message": "현재 사이트"
+    },
+    "ariaToggleCurrentSite": {
+        "message": "현재 사이트에서 그리드 전환"
+    },
+    "localFileAccess": {
+        "message": "로컬 파일 (file://)"
     },
     "toggleGrid": {
         "message": "구도 격자 켜기/끄기"
@@ -115,6 +169,9 @@
     },
     "language": {
         "message": "언어"
+    },
+    "langAuto": {
+        "message": "자동"
     },
     "enabled": {
         "message": "켜짐"

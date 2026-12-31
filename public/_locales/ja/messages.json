@@ -30,7 +30,7 @@
         "message": "フィボナッチ螺旋"
     },
     "triangle": {
-        "message": "三角形"
+        "message": "黄金三角形"
     },
     "fifths": {
         "message": "五分割法"
@@ -38,8 +38,62 @@
     "center": {
         "message": "中央"
     },
+    "diagonal": {
+        "message": "対角線"
+    },
+    "aspect": {
+        "message": "アスペクト比"
+    },
     "spiralOrientation": {
         "message": "螺旋の向き"
+    },
+    "triangleOrientation": {
+        "message": "三角形の向き"
+    },
+    "triangleSlash": {
+        "message": "左下から右上"
+    },
+    "triangleBackslash": {
+        "message": "左上から右下"
+    },
+    "diagonalMode": {
+        "message": "対角線スタイル"
+    },
+    "diagonalCross": {
+        "message": "対角"
+    },
+    "diagonal45": {
+        "message": "45°"
+    },
+    "aspectRatioPreset": {
+        "message": "フレーム比率"
+    },
+    "displayMode": {
+        "message": "表示モード"
+    },
+    "modeAlways": {
+        "message": "常時"
+    },
+    "modeHover": {
+        "message": "ホバー"
+    },
+    "modeAltHover": {
+        "message": "Alt + ホバー"
+    },
+    "autoContrast": {
+        "message": "自動コントラスト"
+    },
+    "ariaToggleAutoContrast": {
+        "message": "自動コントラストを切り替え"
+    },
+    "currentSite": {
+        "message": "現在のサイト"
+    },
+    "ariaToggleCurrentSite": {
+        "message": "現在のサイトのグリッドを切り替え"
+    },
+    "localFileAccess": {
+        "message": "ローカルファイル (file://)"
     },
     "toggleGrid": {
         "message": "構図グリッドを切り替え"
@@ -115,6 +169,9 @@
     },
     "language": {
         "message": "言語"
+    },
+    "langAuto": {
+        "message": "自動"
     },
     "enabled": {
         "message": "オン"

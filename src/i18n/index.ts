@@ -1,39 +1,75 @@
-// Single source of translations: public/_locales/<lang>/messages.json (Chrome native i18n).
-// We import the English file so its strings are bundled into the popup/options/background
-// JS — needed for the in-app "switch to English" override, which must render English even
-// when the browser language is something else (chrome.i18n cannot be overridden at runtime).
+// Single source of translations: public/_locales/<lang>/messages.json.
+// English is bundled statically as the synchronous fallback; any of the other 13 locales
+// is loaded on demand from _locales/<lang>/messages.json with zero extra JS bundle weight.
+
 import enMessages from '../../public/_locales/en/messages.json';
+import { isValidLocaleCode, type LocaleCode } from '../types';
 
 export type TranslationKey = keyof typeof enMessages;
 
-// Translation resolution:
-//  - lang === 'auto' (default): use Chrome's native i18n, which follows the browser UI
-//    language. Outside the extension (unit tests) it falls back to the bundled English.
-//  - lang === 'en': force English from the bundled messages, bypassing chrome.i18n. This
-//    powers the in-app override so the user can read English without changing their browser.
-export function t(key: TranslationKey, lang: 'auto' | 'en' = 'auto'): string {
-    if (lang === 'auto' && typeof chrome !== 'undefined' && chrome.i18n?.getMessage) {
-        const msg = chrome.i18n.getMessage(key);
-        if (msg) return msg;
+type MessageMap = Record<string, { message: string }>;
+
+const localeCache = new Map<string, MessageMap>([['en', enMessages]]);
+const inflightLoads = new Map<string, Promise<void>>();
+
+export function isLocaleLoaded(lang: LocaleCode): boolean {
+    return lang === 'auto' || localeCache.has(lang);
+}
+
+export async function loadLocaleMessages(lang: LocaleCode): Promise<void> {
+    if (lang === 'auto' || localeCache.has(lang) || !isValidLocaleCode(lang)) {
+        return;
     }
+
+    const existing = inflightLoads.get(lang);
+    if (existing) {
+        await existing;
+        return;
+    }
+
+    const loadPromise = (async () => {
+        try {
+            const url =
+                typeof chrome !== 'undefined' && chrome.runtime?.getURL
+                    ? chrome.runtime.getURL(`_locales/${lang}/messages.json`)
+                    : `/_locales/${lang}/messages.json`;
+            const response = await fetch(url);
+            if (!response.ok) return;
+            const parsed = (await response.json()) as MessageMap;
+            if (parsed && typeof parsed === 'object') {
+                localeCache.set(lang, parsed);
+            }
+        } catch {
+            // Fall back cleanly to bundled English if fetch is unavailable (e.g. unit test)
+        } finally {
+            inflightLoads.delete(lang);
+        }
+    })();
+
+    inflightLoads.set(lang, loadPromise);
+    await loadPromise;
+}
+
+export function t(key: TranslationKey, lang: LocaleCode = 'auto'): string {
+    if (lang === 'auto') {
+        if (typeof chrome !== 'undefined' && chrome.i18n?.getMessage) {
+            const msg = chrome.i18n.getMessage(key);
+            if (msg) return msg;
+        }
+        return enMessages[key].message;
+    }
+
+    const dict = localeCache.get(lang);
+    const entry = dict?.[key]?.message;
+    if (entry) return entry;
+
     return enMessages[key].message;
 }
 
-// Base browser UI language code, e.g. 'vi' from 'vi-VN'. 'en' outside the extension.
-export function getBrowserLang(): string {
-    if (typeof chrome !== 'undefined' && chrome.i18n?.getUILanguage) {
-        return chrome.i18n.getUILanguage().split('-')[0];
+export function getEffectiveDir(lang: LocaleCode): 'ltr' | 'rtl' {
+    if (lang === 'ar') return 'rtl';
+    if (lang === 'auto' && typeof chrome !== 'undefined' && chrome.i18n?.getUILanguage) {
+        return chrome.i18n.getUILanguage().toLowerCase().startsWith('ar') ? 'rtl' : 'ltr';
     }
-    return 'en';
-}
-
-// True when Chrome's native i18n is currently rendering a non-English translation —
-// i.e. the browser language has its own _locales file. Detected by comparing sample
-// messages against the bundled English, so there is NO language list to maintain:
-// adding a new _locales/<lang> makes the in-app "switch to English" toggle appear
-// automatically for users on that language.
-const SAMPLE_KEYS: TranslationKey[] = ['appTagline', 'enableGrid', 'gridType'];
-export function isBrowserNonEnglish(): boolean {
-    if (typeof chrome === 'undefined' || !chrome.i18n?.getMessage) return false;
-    return SAMPLE_KEYS.some((k) => chrome.i18n.getMessage(k) !== enMessages[k].message);
+    return 'ltr';
 }
