@@ -93,8 +93,8 @@ function shouldInject(video: HTMLVideoElement): boolean {
 }
 
 function injectGrid(video: HTMLVideoElement) {
-    const { tabActive, siteAllowed } = getState();
-    if (!tabActive || !siteAllowed) return;
+    const { siteAllowed } = getState();
+    if (!siteAllowed) return;
     if (!shouldInject(video)) return;
 
     const parent = video.parentElement;
@@ -171,24 +171,37 @@ function scheduleRescan() {
     }, 300);
 }
 
-const intersectionObserver = new IntersectionObserver(
-    (entries) => {
-        for (const entry of entries) {
-            if (entry.isIntersecting) {
-                const video = entry.target as HTMLVideoElement;
-                tryInjectOrDefer(video);
-                if (video.getAttribute(ATTR) === 'true' || video.getAttribute(PENDING) === 'true') {
-                    intersectionObserver.unobserve(video);
+let intersectionObserver: IntersectionObserver | null = null;
+
+function getVideoIntersectionObserver(): IntersectionObserver | null {
+    if (intersectionObserver || typeof IntersectionObserver === 'undefined') {
+        return intersectionObserver;
+    }
+    intersectionObserver = new IntersectionObserver(
+        (entries) => {
+            for (const entry of entries) {
+                if (entry.isIntersecting) {
+                    const video = entry.target as HTMLVideoElement;
+                    tryInjectOrDefer(video);
+                    if (video.getAttribute(ATTR) === 'true') {
+                        intersectionObserver?.unobserve(video);
+                    }
                 }
             }
-        }
-    },
-    { rootMargin: '200px' },
-);
+        },
+        { rootMargin: '200px' },
+    );
+    return intersectionObserver;
+}
 
 function observeVideo(video: HTMLVideoElement) {
     if (video.getAttribute(ATTR) === 'true') return;
-    intersectionObserver.observe(video);
+    const io = getVideoIntersectionObserver();
+    if (io) {
+        io.observe(video);
+    } else {
+        tryInjectOrDefer(video);
+    }
 }
 
 onMutation((mutations) => {
@@ -198,9 +211,12 @@ onMutation((mutations) => {
         if (mutation.type === 'attributes') {
             const target = mutation.target;
             if (!(target instanceof HTMLVideoElement)) continue;
-            if (target.getAttribute(ATTR) === 'true' || target.getAttribute(PENDING) === 'true') {
+            const existing = videoMap.get(target);
+            if (existing) {
+                renderOverlay(existing);
                 continue;
             }
+            target.removeAttribute(PENDING);
             tryInjectOrDefer(target);
             continue;
         }

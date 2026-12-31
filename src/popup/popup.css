@@ -12,6 +12,9 @@
     --accent-solid: #a78bfa;
     --toggle-bg: rgba(255, 255, 255, 0.1);
     --toggle-active: linear-gradient(135deg, #7c3aed, #db2777);
+    --danger-bg: rgba(239, 68, 68, 0.16);
+    --danger-border: #ef4444;
+    --danger-text: #fca5a5;
     --radius: 12px;
     --radius-sm: 8px;
     --kbd-bg: rgba(255, 255, 255, 0.08);
@@ -40,6 +43,9 @@
     --accent-solid: #8b5cf6;
     --toggle-bg: rgba(0, 0, 0, 0.08);
     --toggle-active: linear-gradient(135deg, #7c3aed, #db2777);
+    --danger-bg: rgba(239, 68, 68, 0.12);
+    --danger-border: #dc2626;
+    --danger-text: #b91c1c;
     --kbd-bg: rgba(0, 0, 0, 0.06);
     --kbd-border: rgba(0, 0, 0, 0.12);
     --kbd-shadow: rgba(0, 0, 0, 0.04);
@@ -497,9 +503,15 @@ body {
     color: var(--text-secondary);
 }
 
-/* ===== Reset Button ===== */
+/* ===== Reset Button & Confirmation ===== */
+.reset-confirm-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
 .reset-btn {
-    padding: 6px 16px;
+    padding: 6px 14px;
     font-size: 11px;
     font-weight: 600;
     color: var(--text-primary);
@@ -507,6 +519,7 @@ body {
     border: 1px solid var(--btn-border);
     border-radius: var(--radius-sm);
     cursor: pointer;
+    white-space: nowrap;
     transition: all 0.2s ease;
 }
 
@@ -514,6 +527,18 @@ body {
     color: #fff;
     background: var(--accent-gradient);
     border-color: transparent;
+}
+
+.reset-btn-confirm {
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+    color: var(--danger-text);
+}
+
+.reset-btn-confirm:hover {
+    background: var(--danger-border);
+    border-color: var(--danger-border);
+    color: #fff;
 }
 
 .active-btn {

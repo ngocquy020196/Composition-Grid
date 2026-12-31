@@ -276,7 +276,7 @@
         "message": "Elige tu cuadrícula"
     },
     "tourStep3Desc": {
-        "message": "Elige una o varias guías de composición: regla de los tercios, proporción áurea, espiral de Fibonacci ¡y más!"
+        "message": "Combina 8 guías (Tercios, Proporción Áurea, Fibonacci, Triángulo Áureo, Diagonal, Relación de Aspecto) con ajuste de dirección."
     },
     "tourStep4Title": {
         "message": "Color de línea"
@@ -303,10 +303,10 @@
         "message": "Define dos colores y pulsa Alt+C para alternar al instante entre ellos. ¡Ideal para imágenes oscuras o claras!"
     },
     "tourStep8Title": {
-        "message": "Reglas de sitios"
+        "message": "Sitios y Restablecer"
     },
     "tourStep8Desc": {
-        "message": "Controla en qué sitios web se muestra la cuadrícula. Bloquea o permite sitios concretos."
+        "message": "Gestiona sitios bloqueados o permitidos, o restablece los ajustes con confirmación."
     },
     "cmdToggleImage": {
         "message": "Alternar superposición en imágenes"
@@ -319,5 +319,38 @@
     },
     "cmdToggleColor": {
         "message": "Alternar entre tus dos colores rápidos"
+    },
+    "confirmResetPrompt": {
+        "message": "¿Restablecer valores?"
+    },
+    "confirm": {
+        "message": "Confirmar"
+    },
+    "cancel": {
+        "message": "Cancelar"
+    },
+    "tourStepSiteTitle": {
+        "message": "Sitio Actual"
+    },
+    "tourStepSiteDesc": {
+        "message": "Activa o desactiva la cuadrícula en el sitio actual con un clic."
+    },
+    "tourStepModeTitle": {
+        "message": "Modo de Vista"
+    },
+    "tourStepModeDesc": {
+        "message": "Muestra la cuadrícula siempre, al pasar el cursor o manteniendo Alt al pasar el cursor."
+    },
+    "tourStepContrastTitle": {
+        "message": "Contraste Automático"
+    },
+    "tourStepContrastDesc": {
+        "message": "Añade un borde de contraste para mantener las líneas visibles en zonas claras y oscuras."
+    },
+    "tourStepLangTitle": {
+        "message": "Tema e Idioma"
+    },
+    "tourStepLangDesc": {
+        "message": "Cambia entre tema Oscuro o Claro y elige entre 14 idiomas."
     }
 }

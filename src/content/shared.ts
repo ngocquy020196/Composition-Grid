@@ -313,25 +313,44 @@ const handleInteraction = () => {
 };
 window.addEventListener('scroll', handleInteraction, { passive: true });
 window.addEventListener('click', handleInteraction, { passive: true });
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+        tabActive = true;
+        if (siteAllowed) {
+            interactionCallbacks.forEach((cb) => cb());
+        }
+    }
+});
 
 // ─── Cross-World SPA Navigation Detection ────────────────────────────────────
 // Content scripts execute in the Isolated World, so patching history.pushState cannot see
 // Main-World SPA transitions. Instead we combine the browser Navigation API, popstate/hashchange,
 // and MSG.URL_CHANGED notifications from the background service worker.
 let lastUrl = location.href;
-let navTimer: ReturnType<typeof setTimeout>;
+let navTimers: ReturnType<typeof setTimeout>[] = [];
+
+function clearNavTimers() {
+    for (const id of navTimers) clearTimeout(id);
+    navTimers = [];
+}
 
 function triggerNavigationCheck(force = false) {
-    if (!force && location.href === lastUrl) return;
-    lastUrl = location.href;
+    const currentHref = location.href;
+    if (!force && currentHref === lastUrl) return;
+    lastUrl = currentHref;
     reportHostToBackground();
     if (!siteAllowed) return;
-    clearTimeout(navTimer);
-    navTimer = setTimeout(() => {
-        if (siteAllowed) {
-            navigateCallbacks.forEach((cb) => cb());
-        }
-    }, 400);
+
+    clearNavTimers();
+    for (const delay of [60, 350, 1000]) {
+        navTimers.push(
+            setTimeout(() => {
+                if (siteAllowed) {
+                    navigateCallbacks.forEach((cb) => cb());
+                }
+            }, delay),
+        );
+    }
 }
 
 interface NavigationApiTarget {
@@ -340,7 +359,12 @@ interface NavigationApiTarget {
 
 const navApi = (window as unknown as { navigation?: NavigationApiTarget }).navigation;
 if (navApi && typeof navApi.addEventListener === 'function') {
-    navApi.addEventListener('navigate', () => triggerNavigationCheck());
+    // 'currententrychange' and 'navigatesuccess' fire AFTER location.href commits
+    navApi.addEventListener('currententrychange', () => triggerNavigationCheck());
+    navApi.addEventListener('navigatesuccess', () => triggerNavigationCheck());
+    navApi.addEventListener('navigate', () => {
+        setTimeout(() => triggerNavigationCheck(), 0);
+    });
 }
 window.addEventListener('popstate', () => triggerNavigationCheck());
 window.addEventListener('hashchange', () => triggerNavigationCheck());
@@ -376,6 +400,7 @@ function ensureMutationObserver() {
             'data-lazy-src',
             'data-original',
             'class',
+            'style',
             'poster',
         ],
     });
@@ -429,6 +454,9 @@ export async function initShared(): Promise<boolean> {
             if (message?.type === MSG.TAB_ACTIVATED) {
                 tabActive = true;
                 reportHostToBackground();
+                if (siteAllowed) {
+                    interactionCallbacks.forEach((cb) => cb());
+                }
                 return;
             }
             if (message?.type === MSG.TAB_DEACTIVATED) {

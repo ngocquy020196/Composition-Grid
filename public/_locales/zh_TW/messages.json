@@ -276,7 +276,7 @@
         "message": "選擇你的網格"
     },
     "tourStep3Desc": {
-        "message": "挑選一種或多種構圖輔助線：三分法、黃金比例、費波那契螺旋等等！"
+        "message": "自由組合 8 種構圖輔助線（三分法、黃金比例、斐波那契、黃金三角、對角線、畫幅比例）與方向設定。"
     },
     "tourStep4Title": {
         "message": "線條顏色"
@@ -303,10 +303,10 @@
         "message": "設定兩種顏色並按 Alt+C 立即切換。非常適合深色／淺色圖片！"
     },
     "tourStep8Title": {
-        "message": "網站規則"
+        "message": "網站規則與重設"
     },
     "tourStep8Desc": {
-        "message": "控制哪些網站要顯示網格。可封鎖或允許特定網站。"
+        "message": "管理封鎖或允許的網站清單，或透過安全確認恢復預設設定。"
     },
     "cmdToggleImage": {
         "message": "切換圖片疊加"
@@ -319,5 +319,38 @@
     },
     "cmdToggleColor": {
         "message": "在兩種快速顏色間切換"
+    },
+    "confirmResetPrompt": {
+        "message": "確認恢復預設？"
+    },
+    "confirm": {
+        "message": "確認"
+    },
+    "cancel": {
+        "message": "取消"
+    },
+    "tourStepSiteTitle": {
+        "message": "目前網站"
+    },
+    "tourStepSiteDesc": {
+        "message": "一鍵開啟或關閉目前網站的構圖網格。"
+    },
+    "tourStepModeTitle": {
+        "message": "顯示模式"
+    },
+    "tourStepModeDesc": {
+        "message": "可選擇始終顯示、滑鼠懸停顯示或按住 Alt 懸停時顯示。"
+    },
+    "tourStepContrastTitle": {
+        "message": "自動對比度"
+    },
+    "tourStepContrastDesc": {
+        "message": "加上對比描邊，讓網格線在明亮與陰暗區域都維持清晰。"
+    },
+    "tourStepLangTitle": {
+        "message": "主題與語言"
+    },
+    "tourStepLangDesc": {
+        "message": "切換深色或淺色主題，並在 14 種介面語言間直接選擇。"
     }
 }

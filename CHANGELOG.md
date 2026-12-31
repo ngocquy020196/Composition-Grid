@@ -1,5 +1,48 @@
 # Changelog
 
+## v1.1.7 — 2026-12-31
+
+### New Features
+
+- **Diagonal Grid** — New composition guide with two selectable modes:
+  - **Corner (`X`)** — Full corner-to-corner diagonals intersecting at the center (enabled alongside Rule of Thirds by default).
+  - **45° Bisectors** — True 45-degree corner bisector lines plotted in real pixel coordinates (`Baroque` / `Sinister` diagonals).
+- **Aspect Ratio Frame Guides** — Cinema and photography crop-frame overlays (`16:9`, `4:3`, `1:1`, `3:2`, `21:9`, `9:16`, `4:5`) with subtle letterbox/pillarbox shading and crisp frame borders.
+- **Upgraded Golden Triangle** — Now computes true 90-degree mathematical perpendicular altitudes in pixel space (instead of fixed midpoint approximations) and adds a direction toggle (`/` Bottom-Left to Top-Right vs `\` Top-Left to Bottom-Right).
+- **Display Modes (`Always` / `Hover` / `Alt + Hover`)** — Choose between persistent overlays, reveal-on-hover, or reveal only while holding `Alt` and hovering. Pierces transparent protective wrappers commonly layered over gallery photos via `document.elementsFromPoint()`.
+- **Auto-Contrast Mode** — Optional dual-stroke contrasting halo behind lines and intersection dots so grids remain sharp across both bright highlights and deep shadows.
+- **Current Site Quick Toggle** — One-click switch at the top of the popup to allow or block the active website immediately without opening the Options page.
+- **In-App 14-Language Switcher** — Select `Auto` (browser language) or any of the 14 supported languages directly inside Popup and Options, with live right-click context menu localization.
+- **Safe Reset Confirmation** — Clicking "Reset to Defaults" now prompts for inline confirmation (`Confirm` / `Cancel` / `Esc`) across all 14 languages to prevent accidental resets.
+- **Expanded 12-Step Interactive Guide** — Updated guided tour covering Current Site, Display Mode, Auto-Contrast, all 8 grid guides, Reset confirmation, and Theme/Language, with automatic target detection on internal browser pages.
+
+### Privacy & Permissions
+
+- **Removed `"tabs"` permission** — Extension now operates with only `storage` and `contextMenus` permissions. Active hostname syncing uses scoped content-script messaging rather than broad browser tab access.
+
+### Bug Fixes
+
+- **Automatic grid rendering on lazy-loaded & SPA photo galleries (e.g. 500px)** — Added document-level capture-phase `load` tracking, post-load `fade-in` (`opacity: 0 -> 1`) settle checks, `transitionend`/`animationend` listeners, `<picture>`/`currentSrc` handling, and in-place `LQIP -> HD` / lightbox `src` swap re-syncing so grids appear automatically as soon as photos finish loading without requiring clicks.
+- **Cross-world SPA navigation detection** — Replaced ineffective isolated-world `history` patching and pre-commit `navigate` checks with post-commit Navigation API hooks (`currententrychange`, `navigatesuccess`) and staged route-hydration scans, plus automatic rescan on tab visibility wakeup.
+- **Accurate image filtering** — Replaced broad substring matching on `alt` text and `thumb` classes with word-bounded UI chrome detection on `class`, `id`, and URL pathnames so valid gallery photos (e.g. `photo-thumbnail` cards or titles containing `"Iconic"`) are never skipped.
+- **Boundary-safe domain matching** — Rebuilt site-rule matching on normalized host boundaries so short domains (such as `x.com`) never accidentally match unrelated domains (`500px.com`), with automatic `www.` normalization.
+- **Clamped `object-fit` bounds & reference-counted parent styles** — Clamped `cover` / `none` overflow to the visible media box, respected custom `object-position` percentages/keywords, and reference-counted parent `position` / `isolation` styles so sibling media cleanups never break adjacent overlays.
+- **Immediate settings flush on popup close** — Flushes pending debounced storage writes on `pagehide`, `visibilitychange`, and component unmount so quick slider edits before closing the popup are never lost.
+
+### Performance & Architecture
+
+- **Consolidated Single-`<svg>` Grid Engine** — Combined all active grid lines, Fibonacci curves, Aspect Ratio masks, Auto-Contrast halos, and intersection dots into a single `<svg>` element per media target (`src/content/grids/`), dramatically reducing injected DOM nodes when multiple grids are active.
+- **Zero-cost idle hover controller** — Document pointer/key listeners attach only when `Display Mode` is set to `Hover` or `Alt + Hover` (`0` overhead in default `Always` mode).
+- **On-demand locale loading** — Non-English translations load lazily from `_locales/<lang>/messages.json` so adding the full 14-language selector adds zero extra locale payload to the JS bundle.
+- **Shared `SettingsPanel` architecture** — Unified Popup and Options settings panels into modular reusable sections (`src/components/settings-panel/`).
+
+### Testing & Tooling
+
+- **Expanded unit test suite to 79 tests** — Added regression coverage for all 8 grid geometries, `object-fit` math, parent style ref-counting, boundary-safe site rules, `useSettings` unmount flush, capture-phase lazy/fade-in image loading, Reset confirmation, Interactive Guide navigation, and 14-language parity.
+- **Strict static analysis** — Configured ESLint 9 (`typescript-eslint`, `react-hooks`, `--max-warnings=0`), Prettier, and strict `tsc --noEmit` checks in CI.
+
+---
+
 ## v1.1.6 — 2026-06-16
 
 ### Changed

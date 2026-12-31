@@ -276,7 +276,7 @@
         "message": "グリッドを選択"
     },
     "tourStep3Desc": {
-        "message": "三分割法、黄金比、フィボナッチ螺旋など、1 つ以上の構図ガイドを選べます！"
+        "message": "8種類のガイド（三分割、黄金比、フィボナッチ、黄金三角形、対角線、アスペクト比）と向きを組み合わせられます。"
     },
     "tourStep4Title": {
         "message": "線の色"
@@ -303,10 +303,10 @@
         "message": "2 色を設定し、Alt+C で瞬時に切り替えます。暗い画像・明るい画像に最適です！"
     },
     "tourStep8Title": {
-        "message": "サイトルール"
+        "message": "サイト設定とリセット"
     },
     "tourStep8Desc": {
-        "message": "どのウェブサイトでグリッドを表示するかを管理します。特定のサイトをブロックまたは許可できます。"
+        "message": "許可・ブロックするサイトの管理や、確認付きの初期設定リセットが行えます。"
     },
     "cmdToggleImage": {
         "message": "画像オーバーレイを切り替え"
@@ -319,5 +319,38 @@
     },
     "cmdToggleColor": {
         "message": "2 つのクイックカラーを切り替え"
+    },
+    "confirmResetPrompt": {
+        "message": "初期設定に戻しますか？"
+    },
+    "confirm": {
+        "message": "確認"
+    },
+    "cancel": {
+        "message": "キャンセル"
+    },
+    "tourStepSiteTitle": {
+        "message": "現在のサイト"
+    },
+    "tourStepSiteDesc": {
+        "message": "開いているWebサイトのグリッドをワンクリックで切り替えられます。"
+    },
+    "tourStepModeTitle": {
+        "message": "表示モード"
+    },
+    "tourStepModeDesc": {
+        "message": "常時表示、ホバー時のみ、またはAltを押しながらホバー時を選べます。"
+    },
+    "tourStepContrastTitle": {
+        "message": "自動コントラスト"
+    },
+    "tourStepContrastDesc": {
+        "message": "縁取りを加えて、明るい部分でも暗い部分でもグリッドを見やすく保ちます。"
+    },
+    "tourStepLangTitle": {
+        "message": "テーマと言語"
+    },
+    "tourStepLangDesc": {
+        "message": "ダーク／ライトテーマの切り替えと14言語の選択が可能です。"
     }
 }

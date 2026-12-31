@@ -58,7 +58,7 @@ export const OverlayToggleSection: React.FC<OverlayToggleSectionProps> = ({
             />
         </div>
 
-        <div className="setting-row">
+        <div className="setting-row" data-tour="display-mode">
             <span className="setting-label">{t('displayMode', lang)}</span>
             <div className="segmented-control">
                 {DISPLAY_MODES.map((m) => (
@@ -84,7 +84,7 @@ export const OverlayToggleSection: React.FC<OverlayToggleSectionProps> = ({
             />
         </div>
 
-        <div className="setting-row toggle-row">
+        <div className="setting-row toggle-row" data-tour="auto-contrast">
             <span className="setting-label">{t('autoContrast', lang)}</span>
             <ToggleSwitch
                 checked={settings.autoContrast}

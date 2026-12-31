@@ -276,7 +276,7 @@
         "message": "Choisissez votre grille"
     },
     "tourStep3Desc": {
-        "message": "Sélectionnez un ou plusieurs guides de composition : règle des tiers, nombre d'or, spirale de Fibonacci, et bien plus !"
+        "message": "Combinez 8 guides (Tiers, Nombre d’Or, Fibonacci, Triangle d’Or, Diagonale, Format d’Image) avec choix d’orientation."
     },
     "tourStep4Title": {
         "message": "Couleur des lignes"
@@ -303,10 +303,10 @@
         "message": "Définissez deux couleurs et appuyez sur Alt+C pour passer instantanément de l'une à l'autre. Idéal pour les images claires ou sombres !"
     },
     "tourStep8Title": {
-        "message": "Règles des sites"
+        "message": "Sites et Réinitialisation"
     },
     "tourStep8Desc": {
-        "message": "Contrôlez sur quels sites web la grille s'affiche. Bloquez ou autorisez des sites spécifiques."
+        "message": "Gérez les sites bloqués ou autorisés, ou réinitialisez les réglages avec confirmation."
     },
     "cmdToggleImage": {
         "message": "Activer/désactiver la surimpression sur les images"
@@ -319,5 +319,38 @@
     },
     "cmdToggleColor": {
         "message": "Permuter entre vos deux couleurs rapides"
+    },
+    "confirmResetPrompt": {
+        "message": "Réinitialiser ?"
+    },
+    "confirm": {
+        "message": "Confirmer"
+    },
+    "cancel": {
+        "message": "Annuler"
+    },
+    "tourStepSiteTitle": {
+        "message": "Site Actuel"
+    },
+    "tourStepSiteDesc": {
+        "message": "Activez ou désactivez la grille sur le site actuel en un clic."
+    },
+    "tourStepModeTitle": {
+        "message": "Mode d’Affichage"
+    },
+    "tourStepModeDesc": {
+        "message": "Affichez la grille toujours, au survol ou en maintenant Alt au survol."
+    },
+    "tourStepContrastTitle": {
+        "message": "Contraste Auto"
+    },
+    "tourStepContrastDesc": {
+        "message": "Ajoute un contour contrasté pour garder les lignes lisibles sur les zones claires et sombres."
+    },
+    "tourStepLangTitle": {
+        "message": "Thème et Langue"
+    },
+    "tourStepLangDesc": {
+        "message": "Basculez entre le thème Sombre ou Clair et choisissez parmi 14 langues."
     }
 }

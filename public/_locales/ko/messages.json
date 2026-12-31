@@ -276,7 +276,7 @@
         "message": "격자 선택"
     },
     "tourStep3Desc": {
-        "message": "삼분할 법칙, 황금 비율, 피보나치 나선 등 하나 이상의 구도 가이드를 선택하세요!"
+        "message": "8가지 가이드(삼등분, 황금비, 피보나치, 황금 삼각형, 대각선, 화면 비율)와 방향 옵션을 조합하세요."
     },
     "tourStep4Title": {
         "message": "선 색상"
@@ -303,10 +303,10 @@
         "message": "두 가지 색상을 설정하고 Alt+C를 눌러 즉시 전환하세요. 어두운/밝은 이미지에 안성맞춤입니다!"
     },
     "tourStep8Title": {
-        "message": "사이트 규칙"
+        "message": "사이트 규칙 및 초기화"
     },
     "tourStep8Desc": {
-        "message": "어떤 웹사이트에 격자를 표시할지 제어하세요. 특정 사이트를 차단하거나 허용할 수 있습니다."
+        "message": "차단·허용 사이트를 관리하거나 확인 단계를 거쳐 기본값으로 초기화합니다."
     },
     "cmdToggleImage": {
         "message": "이미지 오버레이 켜기/끄기"
@@ -319,5 +319,38 @@
     },
     "cmdToggleColor": {
         "message": "두 빠른 색상 간 전환"
+    },
+    "confirmResetPrompt": {
+        "message": "초기화하시겠습니까?"
+    },
+    "confirm": {
+        "message": "확인"
+    },
+    "cancel": {
+        "message": "취소"
+    },
+    "tourStepSiteTitle": {
+        "message": "현재 사이트"
+    },
+    "tourStepSiteDesc": {
+        "message": "현재 열려 있는 웹사이트의 그리드를 한 번에 켜거나 끕니다."
+    },
+    "tourStepModeTitle": {
+        "message": "표시 모드"
+    },
+    "tourStepModeDesc": {
+        "message": "항상 표시, 마우스 오버 시, 또는 Alt를 누른 채 마우스 오버 시 중에서 선택합니다."
+    },
+    "tourStepContrastTitle": {
+        "message": "자동 대비"
+    },
+    "tourStepContrastDesc": {
+        "message": "대비 윤곽선을 추가해 밝거나 어두운 영역 모두에서 선을 선명하게 유지합니다."
+    },
+    "tourStepLangTitle": {
+        "message": "테마 및 언어"
+    },
+    "tourStepLangDesc": {
+        "message": "다크/라이트 테마를 전환하고 14개 언어 중 원하는 언어를 선택하세요."
     }
 }

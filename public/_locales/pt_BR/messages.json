@@ -276,7 +276,7 @@
         "message": "Escolha sua grade"
     },
     "tourStep3Desc": {
-        "message": "Escolha um ou mais guias de composição: Regra dos terços, Proporção áurea, Espiral de Fibonacci e muito mais!"
+        "message": "Combine 8 guias (Terços, Proporção Áurea, Fibonacci, Triângulo Áureo, Diagonal, Proporção de Tela) com opções de direção."
     },
     "tourStep4Title": {
         "message": "Cor da linha"
@@ -303,10 +303,10 @@
         "message": "Defina duas cores e pressione Alt+C para alternar entre elas instantaneamente. Ótimo para imagens escuras ou claras!"
     },
     "tourStep8Title": {
-        "message": "Regras de sites"
+        "message": "Sites e Redefinir"
     },
     "tourStep8Desc": {
-        "message": "Controle em quais sites a grade aparece. Bloqueie ou permita sites específicos."
+        "message": "Gerencie sites bloqueados ou permitidos, ou redefina para o padrão com confirmação."
     },
     "cmdToggleImage": {
         "message": "Alternar sobreposição em imagens"
@@ -319,5 +319,38 @@
     },
     "cmdToggleColor": {
         "message": "Alternar entre suas duas cores rápidas"
+    },
+    "confirmResetPrompt": {
+        "message": "Redefinir padrões?"
+    },
+    "confirm": {
+        "message": "Confirmar"
+    },
+    "cancel": {
+        "message": "Cancelar"
+    },
+    "tourStepSiteTitle": {
+        "message": "Site Atual"
+    },
+    "tourStepSiteDesc": {
+        "message": "Ative ou desative a grade para o site atual com um clique."
+    },
+    "tourStepModeTitle": {
+        "message": "Modo de Exibição"
+    },
+    "tourStepModeDesc": {
+        "message": "Exiba a grade sempre, ao passar o mouse ou segurando Alt ao passar o mouse."
+    },
+    "tourStepContrastTitle": {
+        "message": "Contraste Automático"
+    },
+    "tourStepContrastDesc": {
+        "message": "Adiciona contorno de contraste para manter as linhas nítidas em áreas claras e escuras."
+    },
+    "tourStepLangTitle": {
+        "message": "Tema e Idioma"
+    },
+    "tourStepLangDesc": {
+        "message": "Alterne entre tema Escuro ou Claro e escolha entre 14 idiomas."
     }
 }

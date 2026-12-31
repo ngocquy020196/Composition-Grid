@@ -276,7 +276,7 @@
         "message": "选择您的网格"
     },
     "tourStep3Desc": {
-        "message": "选择一种或多种构图参考：三分法、黄金比例、斐波那契螺旋等！"
+        "message": "自由组合 8 种构图辅助线（三分法、黄金比例、斐波那契、黄金三角、对角线、画幅比例）及方向设置。"
     },
     "tourStep4Title": {
         "message": "线条颜色"
@@ -303,10 +303,10 @@
         "message": "设置两种颜色并按 Alt+C 即可在它们之间即时切换。非常适合深色/浅色图片！"
     },
     "tourStep8Title": {
-        "message": "网站规则"
+        "message": "网站规则与重置"
     },
     "tourStep8Desc": {
-        "message": "控制哪些网站显示网格。屏蔽或允许特定网站。"
+        "message": "管理屏蔽或允许的网站列表，或通过安全确认恢复默认设置。"
     },
     "cmdToggleImage": {
         "message": "切换图片叠加"
@@ -319,5 +319,38 @@
     },
     "cmdToggleColor": {
         "message": "在两种快捷颜色之间切换"
+    },
+    "confirmResetPrompt": {
+        "message": "确认恢复默认？"
+    },
+    "confirm": {
+        "message": "确认"
+    },
+    "cancel": {
+        "message": "取消"
+    },
+    "tourStepSiteTitle": {
+        "message": "当前网站"
+    },
+    "tourStepSiteDesc": {
+        "message": "一键开启或关闭当前网站的构图网格。"
+    },
+    "tourStepModeTitle": {
+        "message": "显示模式"
+    },
+    "tourStepModeDesc": {
+        "message": "可选择始终显示、悬停显示或按住 Alt 悬停时显示。"
+    },
+    "tourStepContrastTitle": {
+        "message": "自动对比度"
+    },
+    "tourStepContrastDesc": {
+        "message": "添加对比描边，让网格线在明暗区域都保持清晰。"
+    },
+    "tourStepLangTitle": {
+        "message": "主题与语言"
+    },
+    "tourStepLangDesc": {
+        "message": "切换深色或浅色主题，并在 14 种界面语言间直接选择。"
     }
 }

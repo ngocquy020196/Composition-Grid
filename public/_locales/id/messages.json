@@ -276,7 +276,7 @@
         "message": "Pilih Grid Anda"
     },
     "tourStep3Desc": {
-        "message": "Pilih satu atau lebih panduan komposisi: Rule of Thirds, Rasio Emas, Spiral Fibonacci, dan lainnya!"
+        "message": "Gabungkan 8 panduan (Aturan Sepertiga, Rasio Emas, Fibonacci, Segitiga Emas, Diagonal, Rasio Aspek) beserta arahnya."
     },
     "tourStep4Title": {
         "message": "Warna Garis"
@@ -303,10 +303,10 @@
         "message": "Atur dua warna dan tekan Alt+C untuk langsung menukar di antaranya. Cocok untuk gambar gelap/terang!"
     },
     "tourStep8Title": {
-        "message": "Aturan Situs"
+        "message": "Aturan Situs & Reset"
     },
     "tourStep8Desc": {
-        "message": "Kontrol situs web mana yang menampilkan grid. Blokir atau izinkan situs tertentu."
+        "message": "Kelola daftar situs yang diblokir atau diizinkan, atau reset ke default dengan konfirmasi."
     },
     "cmdToggleImage": {
         "message": "Alihkan overlay gambar"
@@ -319,5 +319,38 @@
     },
     "cmdToggleColor": {
         "message": "Tukar antara dua warna cepat Anda"
+    },
+    "confirmResetPrompt": {
+        "message": "Reset ke default?"
+    },
+    "confirm": {
+        "message": "Konfirmasi"
+    },
+    "cancel": {
+        "message": "Batal"
+    },
+    "tourStepSiteTitle": {
+        "message": "Situs Saat Ini"
+    },
+    "tourStepSiteDesc": {
+        "message": "Aktifkan atau nonaktifkan grid untuk situs yang sedang dibuka dalam satu klik."
+    },
+    "tourStepModeTitle": {
+        "message": "Mode Tampilan"
+    },
+    "tourStepModeDesc": {
+        "message": "Tampilkan grid selalu, saat kursor diarahkan, atau sambil menahan Alt saat mengarahkan kursor."
+    },
+    "tourStepContrastTitle": {
+        "message": "Kontras Otomatis"
+    },
+    "tourStepContrastDesc": {
+        "message": "Menambahkan tepi kontras agar garis tetap jelas di area terang maupun gelap."
+    },
+    "tourStepLangTitle": {
+        "message": "Tema & Bahasa"
+    },
+    "tourStepLangDesc": {
+        "message": "Ganti tema Gelap atau Terang dan pilih dari 14 bahasa."
     }
 }

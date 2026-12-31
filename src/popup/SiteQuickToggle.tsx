@@ -70,7 +70,7 @@ export const SiteQuickToggle: React.FC<SiteQuickToggleProps> = ({
     if (activeHost) {
         const siteAllowed = isHostAllowed(activeHost, settings);
         return (
-            <div className="setting-row site-quick-row">
+            <div className="setting-row site-quick-row" data-tour="current-site">
                 <div className="site-quick-info">
                     <GlobeIcon size={14} className="site-quick-icon" />
                     <div className="site-quick-labels">

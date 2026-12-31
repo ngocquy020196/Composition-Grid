@@ -8,6 +8,11 @@ export interface TourStep {
 
 export const TOUR_STEPS: TourStep[] = [
     {
+        target: '[data-tour="current-site"]',
+        titleKey: 'tourStepSiteTitle',
+        descriptionKey: 'tourStepSiteDesc',
+    },
+    {
         target: '[data-tour="image-overlay"]',
         titleKey: 'tourStep1Title',
         descriptionKey: 'tourStep1Desc',
@@ -16,6 +21,16 @@ export const TOUR_STEPS: TourStep[] = [
         target: '[data-tour="video-overlay"]',
         titleKey: 'tourStep2Title',
         descriptionKey: 'tourStep2Desc',
+    },
+    {
+        target: '[data-tour="display-mode"]',
+        titleKey: 'tourStepModeTitle',
+        descriptionKey: 'tourStepModeDesc',
+    },
+    {
+        target: '[data-tour="auto-contrast"]',
+        titleKey: 'tourStepContrastTitle',
+        descriptionKey: 'tourStepContrastDesc',
     },
     {
         target: '[data-tour="grid-type"]',
@@ -46,5 +61,10 @@ export const TOUR_STEPS: TourStep[] = [
         target: '[data-tour="site-rules"]',
         titleKey: 'tourStep8Title',
         descriptionKey: 'tourStep8Desc',
+    },
+    {
+        target: '[data-tour="language-theme"]',
+        titleKey: 'tourStepLangTitle',
+        descriptionKey: 'tourStepLangDesc',
     },
 ];

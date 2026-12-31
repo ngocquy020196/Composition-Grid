@@ -276,7 +276,7 @@
         "message": "Wähle dein Raster"
     },
     "tourStep3Desc": {
-        "message": "Wähle eine oder mehrere Kompositionshilfen: Drittelregel, Goldener Schnitt, Fibonacci-Spirale und mehr!"
+        "message": "Kombinieren Sie 8 Hilfslinien (Drittelregel, Goldener Schnitt, Fibonacci, Goldenes Dreieck, Diagonale, Seitenverhältnis) samt Ausrichtung."
     },
     "tourStep4Title": {
         "message": "Linienfarbe"
@@ -303,10 +303,10 @@
         "message": "Lege zwei Farben fest und drücke Alt+C, um sofort zwischen ihnen zu wechseln. Ideal für dunkle/helle Bilder!"
     },
     "tourStep8Title": {
-        "message": "Seitenregeln"
+        "message": "Websites & Zurücksetzen"
     },
     "tourStep8Desc": {
-        "message": "Lege fest, welche Websites das Raster anzeigen. Bestimmte Seiten sperren oder erlauben."
+        "message": "Verwalten Sie blockierte oder erlaubte Websites oder setzen Sie Einstellungen mit Bestätigung zurück."
     },
     "cmdToggleImage": {
         "message": "Bild-Overlay umschalten"
@@ -319,5 +319,38 @@
     },
     "cmdToggleColor": {
         "message": "Zwischen deinen beiden Schnellfarben wechseln"
+    },
+    "confirmResetPrompt": {
+        "message": "Zurücksetzen?"
+    },
+    "confirm": {
+        "message": "Bestätigen"
+    },
+    "cancel": {
+        "message": "Abbrechen"
+    },
+    "tourStepSiteTitle": {
+        "message": "Aktuelle Website"
+    },
+    "tourStepSiteDesc": {
+        "message": "Aktivieren oder deaktivieren Sie das Raster für die aktuelle Website mit einem Klick."
+    },
+    "tourStepModeTitle": {
+        "message": "Anzeigemodus"
+    },
+    "tourStepModeDesc": {
+        "message": "Zeigen Sie das Raster immer, beim Überfahren oder mit gedrückter Alt-Taste beim Überfahren."
+    },
+    "tourStepContrastTitle": {
+        "message": "Autokontrast"
+    },
+    "tourStepContrastDesc": {
+        "message": "Fügt eine Kontrastkontur hinzu, damit Linien auf hellen und dunklen Bereichen sichtbar bleiben."
+    },
+    "tourStepLangTitle": {
+        "message": "Design & Sprache"
+    },
+    "tourStepLangDesc": {
+        "message": "Wechseln Sie zwischen Dunkel oder Hell und wählen Sie aus 14 Sprachen."
     }
 }

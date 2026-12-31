@@ -276,7 +276,7 @@
         "message": "Chọn Loại Lưới"
     },
     "tourStep3Desc": {
-        "message": "Chọn một hoặc nhiều lưới bố cục: Quy tắc 1/3, Tỷ lệ vàng, Xoắn ốc Fibonacci và nhiều hơn!"
+        "message": "Kết hợp 8 loại lưới (1/3, Tỷ lệ vàng, Fibonacci, Tam giác vàng, Đường chéo, Khung tỷ lệ) kèm tùy chọn hướng."
     },
     "tourStep4Title": {
         "message": "Màu Đường Kẻ"
@@ -300,13 +300,13 @@
         "message": "Đổi Màu Nhanh"
     },
     "tourStep7Desc": {
-        "message": "Đặt 2 màu rồi nhấn Alt+C để chuyển đổi tức thì. Rất tiện cho ảnh tối/sáng!"
+        "message": "Đặt 2 màu rồi nhấn Alt+C để đổi nhanh theo nền ảnh tối hoặc sáng."
     },
     "tourStep8Title": {
-        "message": "Quy Tắc Website"
+        "message": "Phạm Vi & Đặt Lại"
     },
     "tourStep8Desc": {
-        "message": "Kiểm soát website nào hiển thị lưới. Chặn hoặc cho phép từng website."
+        "message": "Quản lý danh sách website chặn/cho phép hoặc khôi phục mặc định có bước xác nhận an toàn."
     },
     "cmdToggleImage": {
         "message": "Bật/tắt lưới phủ ảnh"
@@ -319,5 +319,38 @@
     },
     "cmdToggleColor": {
         "message": "Đổi nhanh giữa hai màu đã đặt"
+    },
+    "confirmResetPrompt": {
+        "message": "Đặt lại mặc định?"
+    },
+    "confirm": {
+        "message": "Xác nhận"
+    },
+    "cancel": {
+        "message": "Hủy"
+    },
+    "tourStepSiteTitle": {
+        "message": "Trang Hiện Tại"
+    },
+    "tourStepSiteDesc": {
+        "message": "Bật hoặc tắt nhanh lưới riêng cho website đang mở chỉ với 1 chạm."
+    },
+    "tourStepModeTitle": {
+        "message": "Chế Độ Hiển Thị"
+    },
+    "tourStepModeDesc": {
+        "message": "Chọn luôn hiện lưới, chỉ hiện khi rê chuột vào ảnh hoặc giữ Alt khi rê chuột."
+    },
+    "tourStepContrastTitle": {
+        "message": "Tương Phản Tự Động"
+    },
+    "tourStepContrastDesc": {
+        "message": "Thêm viền tương phản giúp đường lưới rõ nét trên cả vùng ảnh sáng và tối."
+    },
+    "tourStepLangTitle": {
+        "message": "Giao Diện & Ngôn Ngữ"
+    },
+    "tourStepLangDesc": {
+        "message": "Chuyển đổi giao diện Sáng/Tối và chọn trực tiếp giữa 14 ngôn ngữ hỗ trợ."
     }
 }
