@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useSettings } from '../hooks/useSettings';
 import { useLocale } from '../hooks/useLocale';
-import { openExtensionSettingsPage, openSiteRulesTab } from '../utils/extension-tabs';
+import { openSiteRulesTab } from '../utils/extension-tabs';
 import { t } from '../i18n';
 import { CloseIcon, HeartIcon } from '../components/icons';
 import { BrandHeader, SettingsPanel } from '../components/settings-panel';
@@ -49,12 +49,7 @@ const App: React.FC = () => {
         <div className="popup-container">
             <BrandHeader lang={lang} />
 
-            <SiteQuickToggle
-                settings={settings}
-                lang={lang}
-                updateMany={updateMany}
-                onOpenExtensionSettings={openExtensionSettingsPage}
-            />
+            <SiteQuickToggle settings={settings} lang={lang} updateMany={updateMany} />
 
             <SettingsPanel
                 settings={settings}

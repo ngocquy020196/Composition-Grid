@@ -27,6 +27,7 @@ const Options: React.FC = () => {
     const { settings, loaded, update, reset } = useSettings();
     const [newSite, setNewSite] = useState('');
     const [fileAccessAllowed, setFileAccessAllowed] = useState<boolean | null>(null);
+    const [showFileHint, setShowFileHint] = useState(false);
     const lang = useLocale(settings.language);
 
     useEffect(() => {
@@ -44,7 +45,15 @@ const Options: React.FC = () => {
     useEffect(() => {
         if (typeof chrome !== 'undefined' && chrome.extension?.isAllowedFileSchemeAccess) {
             chrome.extension.isAllowedFileSchemeAccess((allowed) => {
-                setFileAccessAllowed(Boolean(allowed));
+                const isAllowed = Boolean(allowed);
+                setFileAccessAllowed(isAllowed);
+                if (!isAllowed) {
+                    chrome.storage.local.get('fileHintDismissed', (res) => {
+                        if (!res.fileHintDismissed) {
+                            setShowFileHint(true);
+                        }
+                    });
+                }
             });
         }
     }, []);
@@ -99,6 +108,26 @@ const Options: React.FC = () => {
             {activeTab === 'settings' && (
                 <div className="popup-container">
                     <BrandHeader lang={lang} />
+
+                    {fileAccessAllowed === false && showFileHint && (
+                        <div className="file-access-notice">
+                            <button
+                                type="button"
+                                className="donate-close"
+                                aria-label={t('close', lang)}
+                                onClick={() => {
+                                    setShowFileHint(false);
+                                    chrome.storage.local.set({ fileHintDismissed: true });
+                                }}
+                            >
+                                <CloseIcon size={12} />
+                            </button>
+                            <p>{t('fileAccessNotice', lang)}</p>
+                            <button type="button" onClick={openExtensionSettingsPage}>
+                                {t('fileAccessAction', lang)}
+                            </button>
+                        </div>
+                    )}
 
                     <SettingsPanel
                         settings={settings}

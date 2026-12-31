@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.1.9 — 2027-01-01
+
+### Improvements
+
+- **Options-only `file://` access reminder** — Moved the local `file://` URL access notice out of the toolbar Popup so internal browser tabs and New Tab pages stay uncluttered, keeping the reminder inside the Options page when local file access is disabled.
+- **Close button hit target & hover contrast** — Fixed a stacking-context overlap where sibling paragraph opacity intercepted clicks over `.donate-close`, expanded the close button hit area to `26x26px` (`z-index: 2`), and brightened hover contrast across Dark and Light themes.
+
+---
+
 ## v1.1.8 — 2026-12-31
 
 ### Bug Fixes
