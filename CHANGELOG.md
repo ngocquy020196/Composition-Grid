@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.1.8 — 2026-12-31
+
+### Bug Fixes
+
+- **File access notice close button styling** — Fixed a CSS specificity collision where `.file-access-notice button` overrode `.donate-close`, applying the accent gradient background and horizontal padding that collapsed the `CloseIcon` SVG on the local `file://` access hint card.
+
+---
+
 ## v1.1.7 — 2026-12-31
 
 ### New Features

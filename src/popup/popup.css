@@ -570,7 +570,7 @@ body {
     opacity: 0.85;
 }
 
-.file-access-notice button {
+.file-access-notice > button:not(.donate-close) {
     font-size: 11px;
     font-weight: 600;
     color: #fff;
@@ -582,7 +582,7 @@ body {
     transition: opacity 0.2s;
 }
 
-.file-access-notice button:hover {
+.file-access-notice > button:not(.donate-close):hover {
     opacity: 0.85;
 }
 
@@ -656,6 +656,11 @@ body {
 
 .donate-close:hover {
     opacity: 1;
+    color: var(--text-primary);
+}
+
+.donate-close svg {
+    flex-shrink: 0;
 }
 
 .donate-notice a {
